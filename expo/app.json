@@ -27,7 +27,10 @@
       "expo-font"
     ],
     "android": {
-      "package": "app.sultanharamainelegance.g6n82m"
+      "package": "app.sultanharamainelegance.g6n82m",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png"
+      }
     }
   }
 }
