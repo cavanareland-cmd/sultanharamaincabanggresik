@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { Menu, MessageCircle } from "lucide-react";
 import { useState } from "react";
 
-import logoAsset from "@/assets/logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { NAV_LINKS, SITE, waLink } from "@/lib/site";
@@ -14,7 +13,7 @@ export function Navbar() {
     <header className="sh-navbar sticky top-0 z-50">
       <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="Sultan Haramain Gresik — Beranda">
-          <img src={logoAsset.url} alt="Logo Sultan Haramain Gresik" width={58} height={58} className="h-12 w-12 object-contain sm:h-14 sm:w-14" />
+          <img src="/sultan-haramain-logo.png" alt="Logo Sultan Haramain Gresik" width={58} height={58} className="h-12 w-12 object-contain sm:h-14 sm:w-14" />
           <span className="leading-tight">
             <span className="block font-display text-lg font-semibold tracking-wide text-white sm:text-xl">Sultan Haramain</span>
             <span className="block text-xs font-semibold text-gold">Cabang Gresik</span>
