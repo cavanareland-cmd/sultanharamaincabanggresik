@@ -334,3 +334,49 @@ export const getHomeContent = createServerFn({ method: "GET" }).handler(async ()
     };
   }
 });
+
+
+/**
+ * Stable public data operation for installed mobile clients.
+ * Unlike the website's editorial fallback, this only returns rows that are
+ * currently published in the canonical backend.
+ */
+export const getPublishedPackagesForMobile = createServerFn({ method: "GET" }).handler(async () => {
+  const supabase = serverClient();
+  if (!supabase) throw new Error("Mobile package service is not configured.");
+
+  const { data, error } = await supabase
+    .from("packages")
+    .select(
+      "id, title, price_label, price_numeric, duration_days, departure_date_label, departure_month, departure_city, airlines, hotel_makkah, hotel_madinah, includes, excludes, badges, variants, notes, image_url, sort_order, updated_at",
+    )
+    .eq("is_published", true)
+    .order("sort_order", { ascending: true });
+
+  if (error) {
+    console.error("[Mobile API] Unable to load published packages:", error);
+    throw new Error("Published packages are temporarily unavailable.");
+  }
+
+  return (data ?? []).map((row) => ({
+    id: row.id,
+    title: row.title,
+    price_label: row.price_label ?? "",
+    price_numeric: row.price_numeric === null ? null : Number(row.price_numeric),
+    duration_days: row.duration_days ?? null,
+    departure_date_label: row.departure_date_label ?? "",
+    departure_month: row.departure_month ?? "",
+    departure_city: row.departure_city ?? "",
+    airlines: row.airlines ?? "",
+    hotel_makkah: row.hotel_makkah ?? "",
+    hotel_madinah: row.hotel_madinah ?? "",
+    includes: row.includes ?? [],
+    excludes: row.excludes ?? [],
+    badges: row.badges ?? [],
+    variants: (row.variants as PackageVariant[] | null) ?? [],
+    notes: row.notes ?? "",
+    image_url: row.image_url ?? "",
+    sort_order: row.sort_order,
+    updated_at: row.updated_at,
+  }));
+});
