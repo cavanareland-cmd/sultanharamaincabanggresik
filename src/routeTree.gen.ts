@@ -17,6 +17,7 @@ import { Route as KarirRouteImport } from './routes/karir'
 import { Route as LabelCenterRouteImport } from './routes/label-center'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedLabelCenterAdminRouteImport } from './routes/_authenticated/label-center-admin'
+import { Route as ApiMobileV1PackagesRouteImport } from './routes/api/mobile/v1/packages'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +59,11 @@ const AuthenticatedLabelCenterAdminRoute =
     path: '/label-center-admin',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiMobileV1PackagesRoute = ApiMobileV1PackagesRouteImport.update({
+  id: '/api/mobile/v1/packages',
+  path: '/api/mobile/v1/packages',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -67,6 +73,7 @@ export interface FileRoutesByFullPath {
   '/label-center': typeof LabelCenterRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/label-center-admin': typeof AuthenticatedLabelCenterAdminRoute
+  '/api/mobile/v1/packages': typeof ApiMobileV1PackagesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/label-center': typeof LabelCenterRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/label-center-admin': typeof AuthenticatedLabelCenterAdminRoute
+  '/api/mobile/v1/packages': typeof ApiMobileV1PackagesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/label-center': typeof LabelCenterRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/label-center-admin': typeof AuthenticatedLabelCenterAdminRoute
+  '/api/mobile/v1/packages': typeof ApiMobileV1PackagesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/label-center'
     | '/admin'
     | '/label-center-admin'
+    | '/api/mobile/v1/packages'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/label-center'
     | '/admin'
     | '/label-center-admin'
+    | '/api/mobile/v1/packages'
   id:
     | '__root__'
     | '/'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/label-center'
     | '/_authenticated/admin'
     | '/_authenticated/label-center-admin'
+    | '/api/mobile/v1/packages'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -126,6 +138,7 @@ export interface RootRouteChildren {
   BadalUmrohRoute: typeof BadalUmrohRoute
   KarirRoute: typeof KarirRoute
   LabelCenterRoute: typeof LabelCenterRoute
+  ApiMobileV1PackagesRoute: typeof ApiMobileV1PackagesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -186,6 +199,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedLabelCenterAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/mobile/v1/packages': {
+      id: '/api/mobile/v1/packages'
+      path: '/api/mobile/v1/packages'
+      fullPath: '/api/mobile/v1/packages'
+      preLoaderRoute: typeof ApiMobileV1PackagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -209,6 +229,7 @@ const rootRouteChildren: RootRouteChildren = {
   BadalUmrohRoute: BadalUmrohRoute,
   KarirRoute: KarirRoute,
   LabelCenterRoute: LabelCenterRoute,
+  ApiMobileV1PackagesRoute: ApiMobileV1PackagesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
