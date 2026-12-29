@@ -34,7 +34,12 @@ const secureSessionStorage = {
   },
 
   async setItem(key: string, value: string) {
-    const parts = value.match(new RegExp(`[\\s\\S]{1,${CHUNK_SIZE}}`, "g")) ?? [""];
+    const characters = Array.from(value);
+    const parts: string[] = [];
+    for (let index = 0; index < characters.length; index += CHUNK_SIZE) {
+      parts.push(characters.slice(index, index + CHUNK_SIZE).join(""));
+    }
+    if (parts.length === 0) parts.push("");
     const previousCount = Number.parseInt((await getItemAsync(countKey(key))) ?? "0", 10);
 
     await Promise.all(
