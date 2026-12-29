@@ -18,6 +18,7 @@ const WHATSAPP_URL = "https://wa.me/628113107707?text=" + encodeURIComponent(
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
+  const router = useRouter();
   const colors = useThemeColors();
   const toast = useToast();
   const [openingWhatsApp, setOpeningWhatsApp] = useState(false);
@@ -68,6 +69,14 @@ export default function HomeScreen() {
             <Text className="mt-stack max-w-[330px] text-base leading-6" style={{ color: colors.heroMuted }}>
               Jadwal dan layanan resmi untuk perjalanan ibadah Anda.
             </Text>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Masuk atau daftar akun Sultan Haramain"
+              onPress={() => router.push("/auth")}
+              className="mt-4 min-h-11 self-start flex-row items-center justify-center rounded-full bg-primary px-5"
+            >
+              <Text className="font-semibold text-primary-foreground">Masuk / Daftar Akun</Text>
+            </Pressable>
           </View>
         </View>
 
