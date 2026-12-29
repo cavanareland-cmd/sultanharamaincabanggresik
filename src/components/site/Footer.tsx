@@ -34,7 +34,7 @@ export function Footer({ content }: { content: SiteContentMap }) {
             <div className="flex items-center gap-3">
               <div className="flex size-12 items-center justify-center rounded-2xl border border-white/15 bg-white/5 shadow-inner">
                 <img
-                  src={"/sultan-haramain-logo.png"}
+                  src="/sultan-haramain-logo.png"
                   alt="Logo Sultan Haramain Gresik"
                   width={40}
                   height={40}
