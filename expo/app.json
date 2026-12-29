@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Sultan Haramain Gresik",
-    "slug": "pe4e7da05577740e0a743c8c328c27cdf",
+    "slug": "sultan-haramain-gresik-26",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -36,6 +36,13 @@
         "foregroundImage": "./assets/icon.png"
       },
       "versionCode": 3
+      "versionCode": 2
+    },
+    "owner": "sultanharamaingresiks-team",
+    "extra": {
+      "eas": {
+        "projectId": "0a61c9d2-327b-414b-9306-0e8a12da4852"
+      }
     }
   }
 }
