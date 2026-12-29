@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PackagesList } from "@/components/mobile/PackagesList";
 import { Image, Linking, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { StatusBar } from "expo-status-bar";
@@ -74,12 +75,10 @@ export default function HomeScreen() {
           <Text variant="subtitle" accessibilityRole="header" className="text-[22px]">
             Jadwal perjalanan
           </Text>
-          <View className="mt-group">
-            <Text className="text-lg font-semibold leading-6">Daftar paket sedang disiapkan</Text>
-            <Text className="mt-stack text-base leading-6 text-muted-foreground">
-              Paket dan keberangkatan dari website akan tampil di sini. Untuk jadwal terbaru, tim Gresik siap membantu.
-            </Text>
-          </View>
+          <Text className="mt-stack text-sm leading-5 text-muted-foreground">
+            Paket yang ditampilkan mengikuti data terbaru yang dipublikasikan di website Sultan Haramain.
+          </Text>
+          <PackagesList />
           <View className="mt-group min-h-[44px] flex-row items-center gap-item">
             <SymbolView {...symbolProps("shield")} size={20} tintColor={colors.primary} />
             <Text className="text-sm font-medium text-muted-foreground">Izin PPIU 04042300022560003</Text>
