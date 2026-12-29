@@ -49,7 +49,7 @@ const chapters = [
 function SectionTitle({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
   return (
     <div className="mb-6">
-      <p className="text-xs font-bold uppercase tracking-[.2em] text-[#d9b66f]">{eyebrow}</p>
+      <p className="text-xs font-bold uppercase tracking-[.2em] text-brand-gold">{eyebrow}</p>
       <h2 className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">{title}</h2>
       <p className="mt-2 max-w-3xl text-sm leading-7 text-white/60">{description}</p>
     </div>
@@ -59,7 +59,7 @@ function SectionTitle({ eyebrow, title, description }: { eyebrow: string; title:
 function Step({ number, title, children }: { number: string; title: string; children: React.ReactNode }) {
   return (
     <li className="relative grid grid-cols-[2.25rem_1fr] gap-3 pb-7 last:pb-0">
-      <span className="flex size-9 items-center justify-center rounded-full border border-[#d9b66f]/40 bg-[#d9b66f]/10 text-xs font-bold text-[#e7c77f]">{number}</span>
+      <span className="flex size-9 items-center justify-center rounded-full border border-brand-gold/40 bg-brand-gold/10 text-xs font-bold text-brand-gold-light">{number}</span>
       <div>
         <h3 className="font-semibold text-white">{title}</h3>
         <div className="mt-2 text-sm leading-7 text-white/65">{children}</div>
@@ -70,12 +70,12 @@ function Step({ number, title, children }: { number: string; title: string; chil
 
 function DocumentationPage() {
   return (
-    <div className="dark min-h-screen bg-[#090d15] text-white">
+    <div className="dark min-h-screen bg-brand-ink text-white">
       <Navbar />
       <main>
-        <section className="relative overflow-hidden border-b border-white/10 bg-[radial-gradient(ellipse_at_top_right,rgba(196,157,78,.18),transparent_48%),linear-gradient(135deg,#111827,#090d15_65%)] px-5 py-16 sm:py-24">
+        <section className="relative overflow-hidden border-b border-white/10 bg-[radial-gradient(ellipse_at_top_right,rgba(196,157,78,.18),transparent_48%),linear-gradient(135deg,var(--color-brand-panel),var(--color-brand-ink)_65%)] px-5 py-16 sm:py-24">
           <div className="mx-auto max-w-7xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#d9b66f]/30 bg-[#d9b66f]/10 px-3 py-1.5 text-xs font-semibold text-[#e7c77f]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-brand-gold/30 bg-brand-gold/10 px-3 py-1.5 text-xs font-semibold text-brand-gold-light">
               <BookOpen className="size-3.5" /> Pusat Dokumentasi
             </div>
             <h1 className="mt-6 max-w-4xl font-display text-4xl font-semibold leading-tight text-white sm:text-6xl">
@@ -85,7 +85,7 @@ function DocumentationPage() {
               Catatan perjalanan pengembangan sistem digital Sultan Haramain Gresik. Berisi tujuan, tahapan konfigurasi, proses pengujian, dan pembelajaran agar setiap pekerjaan dapat dipahami serta diulang dengan aman.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#email" className="inline-flex items-center gap-2 rounded-full bg-[#d9b66f] px-5 py-3 text-sm font-bold text-[#261b0b] transition hover:bg-[#ebcf91]">Mulai dari Email Bisnis <ChevronRight className="size-4" /></a>
+              <a href="#email" className="inline-flex items-center gap-2 rounded-full bg-brand-gold px-5 py-3 text-sm font-bold text-gold-foreground transition hover:bg-brand-gold-light">Mulai dari Email Bisnis <ChevronRight className="size-4" /></a>
               <a href="#daftar-panduan" className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white/80 transition hover:bg-white/5">Lihat semua topik</a>
             </div>
           </div>
@@ -108,9 +108,9 @@ function DocumentationPage() {
               <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5 sm:p-7">
                 <h3 className="text-lg font-semibold text-white">A. Gambaran arsitektur</h3>
                 <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                  <div className="rounded-xl border border-white/10 bg-black/20 p-4"><Mail className="size-5 text-[#d9b66f]" /><p className="mt-3 text-sm font-semibold">ImprovMX</p><p className="mt-1 text-xs leading-5 text-white/55">Meneruskan email masuk ke kotak Gmail tujuan.</p></div>
-                  <div className="rounded-xl border border-white/10 bg-black/20 p-4"><Server className="size-5 text-[#d9b66f]" /><p className="mt-3 text-sm font-semibold">Brevo</p><p className="mt-1 text-xs leading-5 text-white/55">Autentikasi domain dan layanan pengiriman email SMTP.</p></div>
-                  <div className="rounded-xl border border-white/10 bg-black/20 p-4"><ShieldCheck className="size-5 text-[#d9b66f]" /><p className="mt-3 text-sm font-semibold">DNS di Vercel</p><p className="mt-1 text-xs leading-5 text-white/55">Tempat pengelolaan record domain untuk layanan email.</p></div>
+                  <div className="rounded-xl border border-white/10 bg-black/20 p-4"><Mail className="size-5 text-brand-gold" /><p className="mt-3 text-sm font-semibold">ImprovMX</p><p className="mt-1 text-xs leading-5 text-white/55">Meneruskan email masuk ke kotak Gmail tujuan.</p></div>
+                  <div className="rounded-xl border border-white/10 bg-black/20 p-4"><Server className="size-5 text-brand-gold" /><p className="mt-3 text-sm font-semibold">Brevo</p><p className="mt-1 text-xs leading-5 text-white/55">Autentikasi domain dan layanan pengiriman email SMTP.</p></div>
+                  <div className="rounded-xl border border-white/10 bg-black/20 p-4"><ShieldCheck className="size-5 text-brand-gold" /><p className="mt-3 text-sm font-semibold">DNS di Vercel</p><p className="mt-1 text-xs leading-5 text-white/55">Tempat pengelolaan record domain untuk layanan email.</p></div>
                 </div>
                 <p className="mt-4 text-xs leading-6 text-white/45">Rumahweb merupakan tempat pengelolaan/registrasi domain. DNS domain saat ini dikelola melalui Vercel. Perubahan record harus dilakukan dengan hati-hati agar tidak mengganggu website.</p>
               </div>
@@ -176,16 +176,16 @@ function DocumentationPage() {
                   const Icon = chapter.icon;
                   const available = chapter.id === "email";
                   return (
-                    <a key={chapter.id} href={available ? "#email" : "#daftar-panduan"} className="group rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition hover:border-[#d9b66f]/35 hover:bg-white/[0.045]">
+                    <a key={chapter.id} href={available ? "#email" : "#daftar-panduan"} className="group rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition hover:border-brand-gold/35 hover:bg-white/[0.045]">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold tracking-[.18em] text-[#d9b66f]">{chapter.number}</span>
-                        <Icon className="size-5 text-white/45 transition group-hover:text-[#d9b66f]" />
+                        <span className="text-xs font-bold tracking-[.18em] text-brand-gold">{chapter.number}</span>
+                        <Icon className="size-5 text-white/45 transition group-hover:text-brand-gold" />
                       </div>
                       <h3 className="mt-4 font-semibold text-white">{chapter.title}</h3>
                       <p className="mt-2 min-h-10 text-xs leading-5 text-white/55">{chapter.detail}</p>
                       <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
                         <span className={available ? "text-xs font-medium text-emerald-300" : "text-xs text-white/35"}>{chapter.status}</span>
-                        <ChevronRight className="size-4 text-white/35 transition group-hover:translate-x-1 group-hover:text-[#d9b66f]" />
+                        <ChevronRight className="size-4 text-white/35 transition group-hover:translate-x-1 group-hover:text-brand-gold" />
                       </div>
                     </a>
                   );
@@ -215,19 +215,19 @@ function DocumentationPage() {
 
           <aside className="h-fit space-y-5 lg:sticky lg:top-28">
             <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-5">
-              <p className="text-xs font-bold uppercase tracking-[.18em] text-[#d9b66f]">Navigasi halaman</p>
+              <p className="text-xs font-bold uppercase tracking-[.18em] text-brand-gold">Navigasi halaman</p>
               <nav className="mt-4 space-y-1 text-sm">
                 <a href="#email" className="block rounded-lg px-3 py-2 text-white/70 transition hover:bg-white/5 hover:text-white">01 · Email Bisnis</a>
                 <a href="#daftar-panduan" className="block rounded-lg px-3 py-2 text-white/70 transition hover:bg-white/5 hover:text-white">Daftar Panduan</a>
                 <a href="#standar" className="block rounded-lg px-3 py-2 text-white/70 transition hover:bg-white/5 hover:text-white">Prinsip Dokumentasi</a>
               </nav>
             </div>
-            <div className="rounded-2xl border border-[#d9b66f]/20 bg-[#d9b66f]/[0.06] p-5">
-              <ShieldCheck className="size-6 text-[#d9b66f]" />
+            <div className="rounded-2xl border border-brand-gold/20 bg-brand-gold/[0.06] p-5">
+              <ShieldCheck className="size-6 text-brand-gold" />
               <h3 className="mt-3 font-semibold text-white">Aman untuk publik</h3>
               <p className="mt-2 text-xs leading-6 text-white/55">Dokumentasi ini tidak memuat password, token, private key, SMTP credential, atau isi file environment.</p>
             </div>
-            <Link to="/" className="inline-flex items-center gap-2 text-xs text-white/45 transition hover:text-[#d9b66f]">Kembali ke website <ArrowUpRight className="size-3.5" /></Link>
+            <Link to="/" className="inline-flex items-center gap-2 text-xs text-white/45 transition hover:text-brand-gold">Kembali ke website <ArrowUpRight className="size-3.5" /></Link>
           </aside>
         </div>
       </main>

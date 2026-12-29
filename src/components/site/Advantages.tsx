@@ -43,16 +43,16 @@ const ITEMS = [
 
 export function Advantages() {
   return (
-    <section id="keunggulan" className="relative border-y border-white/[0.08] bg-[#080c14]/90 py-20 lg:py-28 overflow-hidden">
+    <section id="keunggulan" className="relative border-y border-white/[0.08] bg-brand-ink/90 py-20 lg:py-28 overflow-hidden">
       {/* Background ambient light */}
       <div
-        className="absolute top-1/2 left-1/4 -translate-y-1/2 h-80 w-80 rounded-full bg-[#f3c64f]/5 blur-[120px] pointer-events-none"
+        className="absolute top-1/2 left-1/4 -translate-y-1/2 h-80 w-80 rounded-full bg-brand-gold/5 blur-[120px] pointer-events-none"
         aria-hidden="true"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#f3c64f] uppercase tracking-[0.2em]">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-brand-gold uppercase tracking-[0.2em]">
             <Sparkles className="size-3.5" />
             <span>Standar Layanan Unggulan</span>
           </div>
@@ -68,18 +68,18 @@ export function Advantages() {
           {ITEMS.map((item, idx) => (
             <article
               key={item.title}
-              className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#0e1320]/80 p-6 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:border-[#f3c64f]/40 hover:bg-[#111726]/90"
+              className="group relative overflow-hidden rounded-3xl border border-white/10 bg-brand-panel/80 p-6 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:border-brand-gold/40 hover:bg-brand-panel/90"
             >
               <div className="flex items-center justify-between">
-                <span className="flex size-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-[#f3c64f] shadow-inner transition-transform group-hover:scale-105 group-hover:bg-[#f3c64f]/15">
+                <span className="flex size-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-brand-gold shadow-inner transition-transform group-hover:scale-105 group-hover:bg-brand-gold/15">
                   <item.icon className="size-6" />
                 </span>
-                <span className="font-mono text-xs font-semibold text-muted-foreground/40 group-hover:text-[#f3c64f]/60 transition-colors">
+                <span className="font-mono text-xs font-semibold text-muted-foreground/40 group-hover:text-brand-gold/60 transition-colors">
                   0{idx + 1}
                 </span>
               </div>
 
-              <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-white group-hover:text-[#f3c64f] transition-colors">
+              <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-white group-hover:text-brand-gold transition-colors">
                 {item.title}
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">

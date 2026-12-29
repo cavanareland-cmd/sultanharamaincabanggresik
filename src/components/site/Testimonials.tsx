@@ -28,7 +28,7 @@ export function Testimonials() {
   return (
     <section id="testimoni" className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
       <div className="max-w-2xl">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-[#f3c64f] uppercase tracking-[0.2em]">
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-brand-gold uppercase tracking-[0.2em]">
           <Sparkles className="size-3.5" />
           <span>Pengalaman Nyata Jamaah</span>
         </div>
@@ -44,12 +44,12 @@ export function Testimonials() {
         {TESTIMONIALS.map((item) => (
           <figure
             key={item.name}
-            className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0e1320]/80 p-6 shadow-2xl backdrop-blur-2xl transition-all duration-300 hover:border-[#f3c64f]/40 hover:-translate-y-1"
+            className="flex flex-col justify-between rounded-3xl border border-white/10 bg-brand-panel/80 p-6 shadow-2xl backdrop-blur-2xl transition-all duration-300 hover:border-brand-gold/40 hover:-translate-y-1"
           >
             <div>
               {/* Star Rating & Program Tag */}
               <div className="flex items-center justify-between">
-                <div className="flex gap-1 text-[#f3c64f]" aria-label="Rating 5 dari 5 bintang">
+                <div className="flex gap-1 text-brand-gold" aria-label="Rating 5 dari 5 bintang">
                   {Array.from({ length: item.rating }).map((_, i) => (
                     <Star key={i} className="size-3.5 fill-current" />
                   ))}

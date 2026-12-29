@@ -58,14 +58,14 @@ function Home() {
   const content = data.content;
   return (
     <div className="dark sh-home min-h-screen bg-background text-foreground">
-      {content["announcement"] ? <div className="bg-gradient-gold px-4 py-2 text-center text-xs font-semibold text-primary-foreground sm:text-sm">{content["announcement"]}</div> : null}
+      {content["announcement"] ? <div className="bg-gradient-gold px-4 py-2 text-center text-xs font-semibold text-gold-foreground sm:text-sm">{content["announcement"]}</div> : null}
       <Navbar />
       <main>
         <Hero title={content["hero_title"] ?? "Perjalanan Ibadah Umrah Mewah & Bermakna"} subtitle={content["hero_subtitle"] ?? `${SITE.company} ${SITE.branch} - No. Izin PPIU ${SITE.ppiu}`} />
-        <section className="border-y border-[#d9c59f]/30 bg-gradient-to-r from-[#17130f] via-[#282016] to-[#17130f] px-5 py-7 sm:py-9">
+        <section className="border-y border-brand-gold-light/30 bg-gradient-to-r from-brand-ink via-brand-panel to-brand-ink px-5 py-7 sm:py-9">
           <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div><span className="text-xs font-bold uppercase tracking-[.18em] text-[#d9b66f]">Layanan untuk Jamaah</span><h2 className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">Label Koper & Informasi Kamar</h2><p className="mt-1 max-w-2xl text-sm text-white/70">Cari label koper, nomor WhatsApp, serta informasi kamar Makkah dan Madinah jamaah.</p></div>
-            <Link to="/label-center" className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#d5b46e] px-6 py-3 text-sm font-bold text-[#39230e] transition hover:bg-[#e8ca88]">Buka Label Center</Link>
+            <div><span className="text-xs font-bold uppercase tracking-[.18em] text-brand-gold">Layanan untuk Jamaah</span><h2 className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">Label Koper & Informasi Kamar</h2><p className="mt-1 max-w-2xl text-sm text-white/70">Cari label koper, nomor WhatsApp, serta informasi kamar Makkah dan Madinah jamaah.</p></div>
+            <Link to="/label-center" className="inline-flex shrink-0 items-center justify-center rounded-full bg-brand-gold px-6 py-3 text-sm font-bold text-gold-foreground transition hover:bg-brand-gold-light">Buka Label Center</Link>
           </div>
         </section>
         <div className="sh-content-shell">

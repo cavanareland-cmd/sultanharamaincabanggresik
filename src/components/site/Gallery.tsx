@@ -12,7 +12,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
   return (
     <section id="galeri" className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
       <div className="mb-10 text-center">
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#f3c64f] uppercase tracking-[0.2em]">
+        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-gold uppercase tracking-[0.2em]">
           <Sparkles className="size-3.5" />
           <span>Dokumentasi Jamaah</span>
         </div>
@@ -28,7 +28,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
         {images.map((image) => (
           <figure
             key={image.id}
-            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#0e1320]/80 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:border-[#f3c64f]/40"
+            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-brand-panel/80 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:border-brand-gold/40"
           >
             <div className="overflow-hidden h-60 w-full">
               <img
@@ -39,7 +39,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
               />
             </div>
             {image.caption ? (
-              <figcaption className="p-4 text-xs font-medium text-foreground/85 border-t border-white/10 bg-[#0e1320]/90">
+              <figcaption className="p-4 text-xs font-medium text-foreground/85 border-t border-white/10 bg-brand-panel/90">
                 {image.caption}
               </figcaption>
             ) : null}

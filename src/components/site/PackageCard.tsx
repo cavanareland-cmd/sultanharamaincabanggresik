@@ -23,10 +23,10 @@ export function PackageCard({ pkg }: { pkg: UmrahPackage }) {
   const displayPrice = activeVariant ? activeVariant.price_label : pkg.price_label;
 
   return (
-    <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[#0e1320]/85 p-6 shadow-2xl backdrop-blur-2xl transition-all duration-300 hover:border-[#f3c64f]/40 hover:shadow-[#f3c64f]/10">
+    <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-brand-panel/85 p-6 shadow-2xl backdrop-blur-2xl transition-all duration-300 hover:border-brand-gold/40 hover:shadow-brand-gold/10">
       {/* Subtle Top Ambient Glow */}
       <div
-        className="absolute -top-24 left-1/2 -translate-x-1/2 h-36 w-48 rounded-full bg-[#f3c64f]/10 blur-3xl pointer-events-none transition-opacity group-hover:opacity-100"
+        className="absolute -top-24 left-1/2 -translate-x-1/2 h-36 w-48 rounded-full bg-brand-gold/10 blur-3xl pointer-events-none transition-opacity group-hover:opacity-100"
         aria-hidden="true"
       />
 
@@ -38,7 +38,7 @@ export function PackageCard({ pkg }: { pkg: UmrahPackage }) {
               key={badge}
               className={`rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide ${
                 idx === 0
-                  ? "border border-[#f3c64f]/40 bg-[#f3c64f]/15 text-[#f3c64f]"
+                  ? "border border-brand-gold/40 bg-brand-gold/15 text-brand-gold"
                   : "border border-white/10 bg-white/5 text-muted-foreground"
               }`}
             >
@@ -53,14 +53,14 @@ export function PackageCard({ pkg }: { pkg: UmrahPackage }) {
         </div>
 
         {/* Package Title */}
-        <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-white group-hover:text-[#f3c64f] transition-colors leading-snug">
+        <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-white group-hover:text-brand-gold transition-colors leading-snug">
           {pkg.title}
         </h3>
 
         {/* Pricing Display */}
         <div className="mt-3 flex items-baseline gap-2 border-b border-white/10 pb-4">
           <span className="text-xs uppercase tracking-widest text-muted-foreground">Mulai</span>
-          <span className="font-display text-3xl font-extrabold text-[#f3c64f] tracking-tight">
+          <span className="font-display text-3xl font-extrabold text-brand-gold tracking-tight">
             {displayPrice}
           </span>
           <span className="text-xs text-muted-foreground">/ jamaah</span>
@@ -69,7 +69,7 @@ export function PackageCard({ pkg }: { pkg: UmrahPackage }) {
         {/* Key Itinerary Specs */}
         <div className="mt-5 space-y-2.5 text-xs text-muted-foreground">
           <div className="flex items-center gap-2.5 rounded-xl border border-white/5 bg-white/[0.03] p-2.5">
-            <CalendarDays className="size-4 shrink-0 text-[#f3c64f]" />
+            <CalendarDays className="size-4 shrink-0 text-brand-gold" />
             <div className="truncate">
               <span className="text-white/90 font-medium">Keberangkatan:</span>{" "}
               {pkg.departure_date_label || "Jadwal Reguler"}
@@ -77,7 +77,7 @@ export function PackageCard({ pkg }: { pkg: UmrahPackage }) {
           </div>
 
           <div className="flex items-center gap-2.5 rounded-xl border border-white/5 bg-white/[0.03] p-2.5">
-            <PlaneTakeoff className="size-4 shrink-0 text-[#f3c64f]" />
+            <PlaneTakeoff className="size-4 shrink-0 text-brand-gold" />
             <div className="truncate">
               <span className="text-white/90 font-medium">Penerbangan:</span>{" "}
               {pkg.airlines || "Maskapai Bintang 5"} ({pkg.departure_city || "Surabaya"})
@@ -85,7 +85,7 @@ export function PackageCard({ pkg }: { pkg: UmrahPackage }) {
           </div>
 
           <div className="flex items-start gap-2.5 rounded-xl border border-white/5 bg-white/[0.03] p-2.5">
-            <Hotel className="size-4 shrink-0 text-[#f3c64f] mt-0.5" />
+            <Hotel className="size-4 shrink-0 text-brand-gold mt-0.5" />
             <div className="min-w-0 flex-1 text-[11px] leading-relaxed">
               <div>
                 <span className="text-white/80 font-medium">Makkah:</span>{" "}
@@ -113,13 +113,13 @@ export function PackageCard({ pkg }: { pkg: UmrahPackage }) {
                   onClick={() => setSelectedVariant(idx)}
                   className={`rounded-xl border p-2 text-left transition-all ${
                     selectedVariant === idx
-                      ? "border-[#f3c64f]/60 bg-[#f3c64f]/10 text-white shadow-sm"
+                      ? "border-brand-gold/60 bg-brand-gold/10 text-white shadow-sm"
                       : "border-white/10 bg-white/5 text-muted-foreground hover:bg-white/10"
                   }`}
                 >
-                  <div className="flex items-center justify-between text-xs font-bold text-[#f3c64f]">
+                  <div className="flex items-center justify-between text-xs font-bold text-brand-gold">
                     <span>{v.name}</span>
-                    {selectedVariant === idx && <Check className="size-3 text-[#f3c64f]" />}
+                    {selectedVariant === idx && <Check className="size-3 text-brand-gold" />}
                   </div>
                   <div className="text-[11px] font-semibold text-white/90 mt-0.5">
                     {v.price_label}
@@ -139,7 +139,7 @@ export function PackageCard({ pkg }: { pkg: UmrahPackage }) {
             <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
               {pkg.includes.slice(0, 4).map((inc) => (
                 <li key={inc} className="flex items-center gap-1.5 text-[11px] text-foreground/80">
-                  <Check className="size-3 text-[#f3c64f] shrink-0" />
+                  <Check className="size-3 text-brand-gold shrink-0" />
                   <span className="truncate">{inc}</span>
                 </li>
               ))}
@@ -158,7 +158,7 @@ export function PackageCard({ pkg }: { pkg: UmrahPackage }) {
       <div className="mt-6 flex flex-col sm:flex-row gap-2.5 pt-4 border-t border-white/10">
         <Button
           asChild
-          className="flex-1 rounded-xl bg-gradient-to-r from-[#c59b27] via-[#f3c64f] to-[#ffd978] text-black font-bold shadow-lg shadow-[#f3c64f]/15 hover:opacity-95 text-xs h-10"
+          className="flex-1 rounded-xl bg-gradient-to-r from-brand-gold-dark via-brand-gold to-brand-gold-light text-black font-bold shadow-lg shadow-brand-gold/15 hover:opacity-95 text-xs h-10"
         >
           <a
             href={waLink(`pendaftaran ${pkg.title}`)}

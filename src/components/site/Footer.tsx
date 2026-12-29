@@ -20,10 +20,10 @@ export function Footer({ content }: { content: SiteContentMap }) {
   const address = content["contact_address"] ?? SITE.address;
 
   return (
-    <footer id="kontak" className="relative border-t border-white/[0.08] bg-[#070a12] pt-16 pb-12 overflow-hidden">
+    <footer id="kontak" className="relative border-t border-white/[0.08] bg-brand-ink pt-16 pb-12 overflow-hidden">
       {/* Background ambient lighting */}
       <div
-        className="absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-[#f3c64f]/5 blur-[140px] pointer-events-none"
+        className="absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-brand-gold/5 blur-[140px] pointer-events-none"
         aria-hidden="true"
       />
 
@@ -62,7 +62,7 @@ export function Footer({ content }: { content: SiteContentMap }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram Sultan Haramain"
-                className="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-[#f3c64f] hover:border-[#f3c64f]/40 hover:bg-white/10 transition-all"
+                className="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-brand-gold hover:border-brand-gold/40 hover:bg-white/10 transition-all"
               >
                 <Instagram className="size-4" />
               </a>
@@ -71,7 +71,7 @@ export function Footer({ content }: { content: SiteContentMap }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook Sultan Haramain"
-                className="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-[#f3c64f] hover:border-[#f3c64f]/40 hover:bg-white/10 transition-all"
+                className="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-brand-gold hover:border-brand-gold/40 hover:bg-white/10 transition-all"
               >
                 <Facebook className="size-4" />
               </a>
@@ -80,7 +80,7 @@ export function Footer({ content }: { content: SiteContentMap }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="TikTok Sultan Haramain"
-                className="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-[#f3c64f] hover:border-[#f3c64f]/40 hover:bg-white/10 transition-all"
+                className="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-brand-gold hover:border-brand-gold/40 hover:bg-white/10 transition-all"
               >
                 <Music2 className="size-4" />
               </a>
@@ -89,19 +89,19 @@ export function Footer({ content }: { content: SiteContentMap }) {
 
           {/* Col 2: Contact Info & Quick Navigation (4 cols) */}
           <div className="lg:col-span-4">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#f3c64f]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
               Kontak & Alamat Kantor
             </h3>
 
             <ul className="mt-4 space-y-3 text-xs sm:text-sm text-muted-foreground">
               <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-[#f3c64f]" />
+                <MapPin className="mt-0.5 size-4 shrink-0 text-brand-gold" />
                 <span className="leading-snug">{address}</span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="size-4 shrink-0 text-[#f3c64f]" />
+                <Phone className="size-4 shrink-0 text-brand-gold" />
                 <a
-                  className="hover:text-[#f3c64f] transition-colors"
+                  className="hover:text-brand-gold transition-colors"
                   href={`tel:+${SITE.phoneIntl}`}
                 >
                   {phone} (Hotline Resmi)
@@ -109,9 +109,9 @@ export function Footer({ content }: { content: SiteContentMap }) {
               </li>
               {content["contact_email"] ? (
                 <li className="flex items-center gap-3">
-                  <Mail className="size-4 shrink-0 text-[#f3c64f]" />
+                  <Mail className="size-4 shrink-0 text-brand-gold" />
                   <a
-                    className="hover:text-[#f3c64f] transition-colors"
+                    className="hover:text-brand-gold transition-colors"
                     href={`mailto:${content["contact_email"]}`}
                   >
                     {content["contact_email"]}
@@ -120,7 +120,7 @@ export function Footer({ content }: { content: SiteContentMap }) {
               ) : null}
               {content["contact_hours"] ? (
                 <li className="flex items-center gap-3">
-                  <Clock className="size-4 shrink-0 text-[#f3c64f]" />
+                  <Clock className="size-4 shrink-0 text-brand-gold" />
                   <span>{content["contact_hours"]}</span>
                 </li>
               ) : null}
@@ -144,14 +144,14 @@ export function Footer({ content }: { content: SiteContentMap }) {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="hover:text-[#f3c64f] transition-colors"
+                  className="hover:text-brand-gold transition-colors"
                 >
                   {link.label}
                 </a>
               ))}
               <Link
                 to="/documentation"
-                className="hover:text-[#f3c64f] transition-colors"
+                className="hover:text-brand-gold transition-colors"
               >
                 Documentation
               </Link>
@@ -160,7 +160,7 @@ export function Footer({ content }: { content: SiteContentMap }) {
 
           {/* Col 3: Interactive Location Map (4 cols) */}
           <div className="lg:col-span-4">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#f3c64f]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
               Peta Lokasi Kantor Cabang
             </h3>
             <div className="mt-4 overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-xl">
@@ -191,17 +191,17 @@ export function Footer({ content }: { content: SiteContentMap }) {
             />
             <path
               d="M0,28 C280,10 580,45 880,18 C1040,8 1160,30 1200,22"
-              stroke="#ffd978"
+              stroke="var(--color-brand-gold-light)"
               strokeWidth="1"
               strokeOpacity="0.4"
               fill="none"
             />
             <defs>
               <linearGradient id="goldRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#b8860b" stopOpacity="0.2" />
-                <stop offset="30%" stopColor="#f3c64f" stopOpacity="0.9" />
-                <stop offset="70%" stopColor="#ffd978" stopOpacity="1" />
-                <stop offset="100%" stopColor="#c59b27" stopOpacity="0.3" />
+                <stop offset="0%" stopColor="var(--color-brand-gold-dark)" stopOpacity="0.2" />
+                <stop offset="30%" stopColor="var(--color-brand-gold)" stopOpacity="0.9" />
+                <stop offset="70%" stopColor="var(--color-brand-gold-light)" stopOpacity="1" />
+                <stop offset="100%" stopColor="var(--color-brand-gold-dark)" stopOpacity="0.3" />
               </linearGradient>
             </defs>
           </svg>
@@ -220,7 +220,7 @@ export function Footer({ content }: { content: SiteContentMap }) {
               target="_blank"
               rel="noreferrer"
               aria-label="YouTube Sultan Haramain"
-              className="flex size-7 items-center justify-center rounded-full bg-white/5 hover:text-[#f3c64f] hover:bg-white/10 transition-colors"
+              className="flex size-7 items-center justify-center rounded-full bg-white/5 hover:text-brand-gold hover:bg-white/10 transition-colors"
             >
               <span className="text-[11px] font-bold">YT</span>
             </a>
@@ -229,7 +229,7 @@ export function Footer({ content }: { content: SiteContentMap }) {
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram Sultan Haramain"
-              className="flex size-7 items-center justify-center rounded-full bg-white/5 hover:text-[#f3c64f] hover:bg-white/10 transition-colors"
+              className="flex size-7 items-center justify-center rounded-full bg-white/5 hover:text-brand-gold hover:bg-white/10 transition-colors"
             >
               <Instagram className="size-3.5" />
             </a>
@@ -238,7 +238,7 @@ export function Footer({ content }: { content: SiteContentMap }) {
               target="_blank"
               rel="noreferrer"
               aria-label="Facebook Sultan Haramain"
-              className="flex size-7 items-center justify-center rounded-full bg-white/5 hover:text-[#f3c64f] hover:bg-white/10 transition-colors"
+              className="flex size-7 items-center justify-center rounded-full bg-white/5 hover:text-brand-gold hover:bg-white/10 transition-colors"
             >
               <Facebook className="size-3.5" />
             </a>
@@ -254,7 +254,7 @@ export function Footer({ content }: { content: SiteContentMap }) {
           </div>
 
           {/* Slogan */}
-          <div className="font-display italic text-[#f3c64f] text-sm tracking-wide">
+          <div className="font-display italic text-brand-gold text-sm tracking-wide">
             Ibadah Suci, Layanan Terbaik
           </div>
         </div>

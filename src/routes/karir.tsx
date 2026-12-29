@@ -75,7 +75,7 @@ function KarirPage() {
         target="_blank"
         rel="noreferrer"
         aria-label="Lamar via WhatsApp"
-        className="fixed bottom-5 right-5 z-50 inline-flex size-14 items-center justify-center rounded-full bg-whatsapp text-primary-foreground shadow-deep transition-transform hover:scale-105"
+        className="fixed bottom-5 right-5 z-50 inline-flex size-14 items-center justify-center rounded-full bg-whatsapp text-gold-foreground shadow-deep transition-transform hover:scale-105"
       >
         <MessageCircle className="size-6" />
       </a>

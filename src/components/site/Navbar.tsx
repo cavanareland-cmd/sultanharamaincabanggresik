@@ -125,7 +125,7 @@ export function Navbar() {
 
             <SheetContent
               side="right"
-              className="w-[84vw] border-white/10 bg-[#10151d] text-white sm:w-80"
+              className="w-[84vw] border-white/10 bg-brand-panel text-white sm:w-80"
             >
               <SheetTitle className="font-display text-xl text-gold">
                 Sultan Haramain · Gresik

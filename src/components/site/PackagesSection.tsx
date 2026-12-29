@@ -57,7 +57,7 @@ export function PackagesSection({ packages }: { packages: UmrahPackage[] }) {
       {/* Section Header */}
       <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#f3c64f] uppercase tracking-[0.2em]">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-brand-gold uppercase tracking-[0.2em]">
             <Sparkles className="size-3.5" />
             <span>Katalog Resmi 2026/2027</span>
           </div>
@@ -82,16 +82,16 @@ export function PackagesSection({ packages }: { packages: UmrahPackage[] }) {
       </div>
 
       {/* Floating Glass Filter Toolbar */}
-      <div className="mb-10 rounded-2xl border border-white/10 bg-[#0e1320]/80 p-4 shadow-xl backdrop-blur-2xl sm:p-5">
+      <div className="mb-10 rounded-2xl border border-white/10 bg-brand-panel/80 p-4 shadow-xl backdrop-blur-2xl sm:p-5">
         <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#f3c64f] uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-xs font-semibold text-brand-gold uppercase tracking-wider">
             <Filter className="size-3.5" />
             <span>Filter Cepat Paket</span>
           </div>
           {(month !== ALL || airline !== ALL || price !== ALL) && (
             <button
               onClick={reset}
-              className="flex items-center gap-1 text-[11px] text-muted-foreground hover:text-[#f3c64f] transition-colors"
+              className="flex items-center gap-1 text-[11px] text-muted-foreground hover:text-brand-gold transition-colors"
             >
               <RotateCcw className="size-3" />
               Reset Filter
@@ -103,11 +103,11 @@ export function PackagesSection({ packages }: { packages: UmrahPackage[] }) {
           <Select value={month} onValueChange={setMonth}>
             <SelectTrigger
               aria-label="Filter bulan"
-              className="rounded-xl border-white/10 bg-black/40 text-xs text-foreground focus:ring-[#f3c64f]"
+              className="rounded-xl border-white/10 bg-black/40 text-xs text-foreground focus:ring-brand-gold"
             >
               <SelectValue placeholder="Bulan Keberangkatan" />
             </SelectTrigger>
-            <SelectContent className="border-white/10 bg-[#0f1422] text-foreground">
+            <SelectContent className="border-white/10 bg-brand-panel text-foreground">
               <SelectItem value={ALL}>Semua Bulan</SelectItem>
               {months.map((m) => (
                 <SelectItem key={m} value={m}>
@@ -120,11 +120,11 @@ export function PackagesSection({ packages }: { packages: UmrahPackage[] }) {
           <Select value={airline} onValueChange={setAirline}>
             <SelectTrigger
               aria-label="Filter maskapai"
-              className="rounded-xl border-white/10 bg-black/40 text-xs text-foreground focus:ring-[#f3c64f]"
+              className="rounded-xl border-white/10 bg-black/40 text-xs text-foreground focus:ring-brand-gold"
             >
               <SelectValue placeholder="Maskapai Penerbangan" />
             </SelectTrigger>
-            <SelectContent className="border-white/10 bg-[#0f1422] text-foreground">
+            <SelectContent className="border-white/10 bg-brand-panel text-foreground">
               <SelectItem value={ALL}>Semua Maskapai</SelectItem>
               {airlines.map((a) => (
                 <SelectItem key={a} value={a}>
@@ -137,11 +137,11 @@ export function PackagesSection({ packages }: { packages: UmrahPackage[] }) {
           <Select value={price} onValueChange={setPrice}>
             <SelectTrigger
               aria-label="Filter harga"
-              className="rounded-xl border-white/10 bg-black/40 text-xs text-foreground focus:ring-[#f3c64f]"
+              className="rounded-xl border-white/10 bg-black/40 text-xs text-foreground focus:ring-brand-gold"
             >
               <SelectValue placeholder="Rentang Harga" />
             </SelectTrigger>
-            <SelectContent className="border-white/10 bg-[#0f1422] text-foreground">
+            <SelectContent className="border-white/10 bg-brand-panel text-foreground">
               <SelectItem value={ALL}>Semua Rentang Harga</SelectItem>
               {PRICE_RANGES.map((r) => (
                 <SelectItem key={r.value} value={r.value}>
@@ -164,7 +164,7 @@ export function PackagesSection({ packages }: { packages: UmrahPackage[] }) {
 
       {/* Package Grid */}
       {filtered.length === 0 ? (
-        <div className="rounded-3xl border border-white/10 bg-[#0e1320]/60 p-12 text-center backdrop-blur-xl">
+        <div className="rounded-3xl border border-white/10 bg-brand-panel/60 p-12 text-center backdrop-blur-xl">
           <p className="font-display text-xl font-bold text-white">Tidak Ada Paket Yang Sesuai</p>
           <p className="mt-2 text-xs text-muted-foreground">
             Coba atur ulang filter pencarian atau hubungi Customer Service kami untuk paket kustom.
@@ -172,7 +172,7 @@ export function PackagesSection({ packages }: { packages: UmrahPackage[] }) {
           <Button
             type="button"
             onClick={reset}
-            className="mt-5 rounded-full bg-[#f3c64f] text-black font-semibold text-xs px-5"
+            className="mt-5 rounded-full bg-brand-gold text-black font-semibold text-xs px-5"
           >
             Tampilkan Semua Paket
           </Button>
