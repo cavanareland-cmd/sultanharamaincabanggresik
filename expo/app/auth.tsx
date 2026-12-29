@@ -297,6 +297,14 @@ export default function AuthScreen() {
               >
                 <Text className="font-semibold">{busy ? "Memproses…" : "Keluar dari akun"}</Text>
               </Pressable>
+
+              <Pressable
+                onPress={() => router.push("/delete-account")}
+                disabled={busy}
+                className="min-h-12 items-center justify-center rounded-xl border border-red-500/40 px-4"
+              >
+                <Text className="font-semibold text-red-600">Hapus Akun</Text>
+              </Pressable>
             </View>
           ) : (
             <View className="gap-4 rounded-2xl border border-border bg-card p-5">
