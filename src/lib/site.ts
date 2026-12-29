@@ -44,4 +44,5 @@ export const NAV_LINKS = [
   { label: "Testimoni", href: "/#testimoni" },
   { label: "Kontak", href: "/#kontak" },
   { label: "Karir", href: "/karir" },
+  { label: "Documentation", href: "/documentation" },
 ] as const;
