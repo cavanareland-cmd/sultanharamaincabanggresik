@@ -22,6 +22,7 @@ export type Database = {
           image_url: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -60,8 +61,9 @@ export type Database = {
           sort_order: number
           title: string
           updated_at: string
-          variants: Json
+          variants: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           airlines?: string | null
           badges?: string[]
@@ -83,7 +85,7 @@ export type Database = {
           sort_order?: number
           title: string
           updated_at?: string
-          variants?: Json
+          variants?: NonNullable<Json>
         }
         Update: {
           airlines?: string | null
@@ -106,7 +108,7 @@ export type Database = {
           sort_order?: number
           title?: string
           updated_at?: string
-          variants?: Json
+          variants?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -117,6 +119,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           label?: string
@@ -138,6 +141,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
