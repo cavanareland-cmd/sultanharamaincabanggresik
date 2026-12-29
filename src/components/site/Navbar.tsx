@@ -26,6 +26,8 @@ export function Navbar() {
             className="h-12 w-12 object-contain sm:h-14 sm:w-14"
           />
 
+        <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="Sultan Haramain Gresik — Beranda">
+          <img src="/sultan-haramain-logo.png" alt="Logo Sultan Haramain Gresik" width={58} height={58} className="h-12 w-12 object-contain sm:h-14 sm:w-14" />
           <span className="leading-tight">
             <span className="block font-display text-lg font-semibold tracking-wide text-white sm:text-xl">
               Sultan Haramain
