@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Bangun aplikasi ponsel terpisah yang berbagi konten website; layar awal sedang disiapkan, sinkronisasi menunggu koneksi backend kanonik yang telah dipilih.
+
 - [ ] Jadikan Label Koper publik dengan SELECT terbatas dan pengelolaan khusus admin; verifikasi signed-out/admin/non-admin — menunggu kepastian backend target dan isolasi perubahan dari produksi.
 
 - [x] Tambahkan menu Label Koper khusus admin di header desktop/mobile; tes aturan akses dan navigasi admin berhasil, pratinjau build OK, tanpa publish produksi.
