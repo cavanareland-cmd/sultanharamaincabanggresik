@@ -69,10 +69,14 @@ export default function AuthScreen() {
           typeof user.user_metadata?.full_name === "string"
             ? user.user_metadata.full_name
             : "";
+        const metadataPhone =
+          typeof user.user_metadata?.phone === "string"
+            ? user.user_metadata.phone
+            : "";
         const { error: insertError } = await supabase.from("profiles").insert({
           user_id: user.id,
           full_name: metadataName,
-          phone: "",
+          phone: metadataPhone,
         });
         if (insertError) setErrorMessage("Profil belum dapat dibuat. Silakan coba lagi.");
         else setProfileName(metadataName);
