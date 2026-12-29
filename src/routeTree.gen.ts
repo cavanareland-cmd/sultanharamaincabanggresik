@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BadalUmrohRouteImport } from './routes/badal-umroh'
+import { Route as DocumentationRouteImport } from './routes/documentation'
 import { Route as KarirRouteImport } from './routes/karir'
 import { Route as LabelCenterRouteImport } from './routes/label-center'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -36,6 +37,11 @@ const AuthRoute = AuthRouteImport.update({
 const BadalUmrohRoute = BadalUmrohRouteImport.update({
   id: '/badal-umroh',
   path: '/badal-umroh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocumentationRoute = DocumentationRouteImport.update({
+  id: '/documentation',
+  path: '/documentation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KarirRoute = KarirRouteImport.update({
@@ -69,6 +75,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/badal-umroh': typeof BadalUmrohRoute
+  '/documentation': typeof DocumentationRoute
   '/karir': typeof KarirRoute
   '/label-center': typeof LabelCenterRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -79,6 +86,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/badal-umroh': typeof BadalUmrohRoute
+  '/documentation': typeof DocumentationRoute
   '/karir': typeof KarirRoute
   '/label-center': typeof LabelCenterRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -91,6 +99,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/badal-umroh': typeof BadalUmrohRoute
+  '/documentation': typeof DocumentationRoute
   '/karir': typeof KarirRoute
   '/label-center': typeof LabelCenterRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -103,6 +112,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/badal-umroh'
+    | '/documentation'
     | '/karir'
     | '/label-center'
     | '/admin'
@@ -113,6 +123,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/badal-umroh'
+    | '/documentation'
     | '/karir'
     | '/label-center'
     | '/admin'
@@ -124,6 +135,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/badal-umroh'
+    | '/documentation'
     | '/karir'
     | '/label-center'
     | '/_authenticated/admin'
@@ -136,6 +148,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   BadalUmrohRoute: typeof BadalUmrohRoute
+  DocumentationRoute: typeof DocumentationRoute
   KarirRoute: typeof KarirRoute
   LabelCenterRoute: typeof LabelCenterRoute
   ApiMobileV1PackagesRoute: typeof ApiMobileV1PackagesRoute
@@ -169,6 +182,13 @@ declare module '@tanstack/react-router' {
       path: '/badal-umroh'
       fullPath: '/badal-umroh'
       preLoaderRoute: typeof BadalUmrohRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documentation': {
+      id: '/documentation'
+      path: '/documentation'
+      fullPath: '/documentation'
+      preLoaderRoute: typeof DocumentationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/karir': {
@@ -227,6 +247,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   BadalUmrohRoute: BadalUmrohRoute,
+  DocumentationRoute: DocumentationRoute,
   KarirRoute: KarirRoute,
   LabelCenterRoute: LabelCenterRoute,
   ApiMobileV1PackagesRoute: ApiMobileV1PackagesRoute,
