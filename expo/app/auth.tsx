@@ -172,7 +172,7 @@ export default function AuthScreen() {
 
     setBusy(true);
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
-      redirectTo: Linking.createURL("auth/callback"),
+      redirectTo: `${Linking.createURL("auth/callback")}?flow=recovery`,
     });
     setBusy(false);
 
