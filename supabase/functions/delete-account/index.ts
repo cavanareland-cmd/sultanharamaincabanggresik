@@ -42,21 +42,12 @@ Deno.serve(async (req: Request) => {
     }, 409);
   }
 
-  const { data: ownedObjects, error: storageLookupError } = await admin.schema("storage").from("objects")
-    .select("bucket_id,name").eq("owner_id", user.id);
-  if (storageLookupError) return json({ error: "Tidak dapat memeriksa berkas akun. Silakan hubungi layanan bantuan." }, 503);
-
-  if (ownedObjects?.length) {
-    const grouped = new Map<string, string[]>();
-    for (const object of ownedObjects) {
-      const paths = grouped.get(object.bucket_id) ?? [];
-      paths.push(object.name);
-      grouped.set(object.bucket_id, paths);
-    }
-    for (const [bucket, paths] of grouped) {
-      const { error } = await admin.storage.from(bucket).remove(paths);
-      if (error) return json({ error: "Berkas akun belum dapat dihapus. Silakan hubungi layanan bantuan." }, 503);
-    }
+  // Delete the Auth identity first. Supabase rejects this if the user still owns Storage objects,
+  // which prevents us from removing profile data before a failed Auth deletion.
+  const { error: deleteError } = await admin.auth.admin.deleteUser(user.id);
+  if (deleteError) {
+    console.error("Unable to delete Auth user:", deleteError.message);
+    return json({ error: "Akun belum dapat dihapus. Jika akun memiliki berkas tersimpan atau catatan khusus, silakan hubungi layanan bantuan." }, 503);
   }
 
   for (const table of ["jamaah", "label_center_banners", "label_center_guides", "label_center_itinerary"]) {
@@ -76,7 +67,5 @@ Deno.serve(async (req: Request) => {
     if (error) return json({ error: "Data akun belum dapat dibersihkan seluruhnya. Silakan hubungi layanan bantuan." }, 503);
   }
 
-  const { error: deleteError } = await admin.auth.admin.deleteUser(user.id);
-  if (deleteError) return json({ error: "Penghapusan identitas login belum berhasil. Silakan hubungi layanan bantuan." }, 503);
   return json({ success: true });
 });
