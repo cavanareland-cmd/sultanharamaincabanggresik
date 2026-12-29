@@ -12,7 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BadalUmrohRouteImport } from './routes/badal-umroh'
+import { Route as KarirRouteImport } from './routes/karir'
+import { Route as LabelCenterRouteImport } from './routes/label-center'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedLabelCenterAdminRouteImport } from './routes/_authenticated/label-center-admin'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,41 +32,100 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BadalUmrohRoute = BadalUmrohRouteImport.update({
+  id: '/badal-umroh',
+  path: '/badal-umroh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KarirRoute = KarirRouteImport.update({
+  id: '/karir',
+  path: '/karir',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LabelCenterRoute = LabelCenterRouteImport.update({
+  id: '/label-center',
+  path: '/label-center',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedLabelCenterAdminRoute =
+  AuthenticatedLabelCenterAdminRouteImport.update({
+    id: '/label-center-admin',
+    path: '/label-center-admin',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/badal-umroh': typeof BadalUmrohRoute
+  '/karir': typeof KarirRoute
+  '/label-center': typeof LabelCenterRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/label-center-admin': typeof AuthenticatedLabelCenterAdminRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/badal-umroh': typeof BadalUmrohRoute
+  '/karir': typeof KarirRoute
+  '/label-center': typeof LabelCenterRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/label-center-admin': typeof AuthenticatedLabelCenterAdminRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/badal-umroh': typeof BadalUmrohRoute
+  '/karir': typeof KarirRoute
+  '/label-center': typeof LabelCenterRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/label-center-admin': typeof AuthenticatedLabelCenterAdminRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/admin'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/badal-umroh'
+    | '/karir'
+    | '/label-center'
+    | '/admin'
+    | '/label-center-admin'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/admin'
-  id: '__root__' | '/' | '/_authenticated' | '/auth' | '/_authenticated/admin'
+  to:
+    | '/'
+    | '/auth'
+    | '/badal-umroh'
+    | '/karir'
+    | '/label-center'
+    | '/admin'
+    | '/label-center-admin'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/badal-umroh'
+    | '/karir'
+    | '/label-center'
+    | '/_authenticated/admin'
+    | '/_authenticated/label-center-admin'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  BadalUmrohRoute: typeof BadalUmrohRoute
+  KarirRoute: typeof KarirRoute
+  LabelCenterRoute: typeof LabelCenterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -88,6 +151,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/badal-umroh': {
+      id: '/badal-umroh'
+      path: '/badal-umroh'
+      fullPath: '/badal-umroh'
+      preLoaderRoute: typeof BadalUmrohRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/karir': {
+      id: '/karir'
+      path: '/karir'
+      fullPath: '/karir'
+      preLoaderRoute: typeof KarirRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/label-center': {
+      id: '/label-center'
+      path: '/label-center'
+      fullPath: '/label-center'
+      preLoaderRoute: typeof LabelCenterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin': {
       id: '/_authenticated/admin'
       path: '/admin'
@@ -95,15 +179,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/label-center-admin': {
+      id: '/_authenticated/label-center-admin'
+      path: '/label-center-admin'
+      fullPath: '/label-center-admin'
+      preLoaderRoute: typeof AuthenticatedLabelCenterAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedLabelCenterAdminRoute: typeof AuthenticatedLabelCenterAdminRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedLabelCenterAdminRoute: AuthenticatedLabelCenterAdminRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -113,6 +206,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  BadalUmrohRoute: BadalUmrohRoute,
+  KarirRoute: KarirRoute,
+  LabelCenterRoute: LabelCenterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
