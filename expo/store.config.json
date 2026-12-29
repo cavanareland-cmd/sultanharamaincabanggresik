@@ -1,0 +1,34 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Sultan Haramain Gresik",
+        "subtitle": "Jadwal Umrah dan Haji",
+        "description": "Sultan Haramain Gresik membantu calon jamaah melihat informasi perjalanan ibadah dengan lebih mudah.\n\nBuka aplikasi untuk menemukan jadwal perjalanan dan kontak resmi yang bisa dihubungi langsung. Daftar paket sedang disiapkan, sehingga tampilan informasi akan terus dirapikan.\n\nIzin PPIU 04042300022560003 tercantum di aplikasi, sehingga Anda dapat memastikan legalitas penyelenggara sebelum berangkat.\n\nHubungi tim kami di 0811-3107-707 untuk bertanya seputar keberangkatan.",
+        "keywords": [
+          "travel",
+          "perjalanan",
+          "paket",
+          "ibadah",
+          "tanah suci",
+          "PPIU",
+          "Makkah",
+          "Madinah",
+          "jamaah",
+          "keberangkatan"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Sultan Haramain Gresik",
+        "shortDescription": "Jadwal perjalanan umrah dan haji dari penyelenggara berizin PPIU di Gresik.",
+        "fullDescription": "Aplikasi ini dibuat untuk calon jamaah yang ingin melihat informasi perjalanan ibadah dari penyelenggara di Gresik.\n\nDi halaman utama, Anda dapat melihat jadwal perjalanan umrah dan haji. Informasi paket sedang disiapkan oleh tim, sehingga daftar yang tersedia akan diperbarui secara bertahap.\n\nLegalitas penyelenggara ditampilkan dengan jelas melalui nomor izin PPIU 04042300022560003. Dengan begitu, calon jamaah dapat memeriksa izin resmi sebelum memutuskan berangkat.\n\nButuh penjelasan lebih lanjut? Nomor kontak 0811-3107-707 tersedia di layar utama, jadi Anda bisa bertanya langsung seputar keberangkatan, jadwal, dan persiapan ibadah.\n\nUnduh sekarang untuk memantau jadwal perjalanan ke Tanah Suci dengan praktis."
+      }
+    }
+  }
+}
