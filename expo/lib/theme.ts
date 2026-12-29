@@ -17,7 +17,7 @@ export const palette = {
     foreground: "#181a1f",
     card: "#ffffff",
     cardForeground: "#181a1f",
-    primary: "#805d12",
+    primary: "#07543f",
     primaryForeground: "#ffffff",
     secondary: "#e8eaee",
     secondaryForeground: "#181a1f",
