@@ -24,6 +24,7 @@ export default function AuthCallbackScreen() {
     code?: string | string[];
     token_hash?: string | string[];
     type?: string | string[];
+    flow?: string | string[];
     error?: string | string[];
     error_description?: string | string[];
   }>();
@@ -51,14 +52,14 @@ export default function AuthCallbackScreen() {
       if (code) {
         const result = await supabase.auth.exchangeCodeForSession(code);
         error = result.error;
-        recovery = type === "recovery";
+        recovery = type === "recovery" || first(params.flow) === "recovery";
       } else if (tokenHash && type && allowedOtpTypes.has(type as EmailOtpType)) {
         const result = await supabase.auth.verifyOtp({
           token_hash: tokenHash,
           type: type as EmailOtpType,
         });
         error = result.error;
-        recovery = type === "recovery";
+        recovery = type === "recovery" || first(params.flow) === "recovery";
       } else {
         error = new Error("Tautan verifikasi tidak lengkap.");
       }
@@ -76,7 +77,7 @@ export default function AuthCallbackScreen() {
     return () => {
       active = false;
     };
-  }, [params.code, params.token_hash, params.type, params.error, params.error_description, router]);
+  }, [params.code, params.token_hash, params.type, params.flow, params.error, params.error_description, router]);
 
   return (
     <>
