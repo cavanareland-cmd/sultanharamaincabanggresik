@@ -1,0 +1,33 @@
+name: Expo Mobile Checks
+
+on:
+  pull_request:
+    paths:
+      - "expo/**"
+      - ".github/workflows/expo-mobile-check.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "expo/**"
+      - ".github/workflows/expo-mobile-check.yml"
+
+jobs:
+  expo-check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: expo
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: TypeScript checks
+        run: bun run typecheck
+      - name: Lint
+        run: bun run lint
