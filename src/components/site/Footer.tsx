@@ -149,6 +149,12 @@ export function Footer({ content }: { content: SiteContentMap }) {
                   {link.label}
                 </a>
               ))}
+              <Link
+                to="/documentation"
+                className="hover:text-[#f3c64f] transition-colors"
+              >
+                Documentation
+              </Link>
             </nav>
           </div>
 
