@@ -19,6 +19,7 @@ import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
+import { AuthProvider } from "../contexts/AuthContext";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
 declare const document: {
@@ -81,6 +82,7 @@ export default function RootLayout() {
           <LovablePreviewSafeArea>
             <LovableSimulatorGuard>
               <ThemeProvider value={navigationThemes[scheme]}>
+                <AuthProvider>
                 <LovablePreviewTextSelection />
                 <ReduceMotionSync />
                 <OSBridge />
@@ -94,6 +96,7 @@ export default function RootLayout() {
                   />
                 </ExpandHost>
                 <ToastHost />
+                </AuthProvider>
               </ThemeProvider>
             </LovableSimulatorGuard>
           </LovablePreviewSafeArea>
