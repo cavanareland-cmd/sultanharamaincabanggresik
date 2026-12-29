@@ -30,7 +30,8 @@
       "package": "app.sultanharamainelegance.g6n82m",
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png"
-      }
+      },
+      "versionCode": 2
     }
   }
 }
