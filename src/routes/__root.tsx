@@ -9,6 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/react";
 
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
@@ -166,6 +167,7 @@ function RootComponent() {
       <Outlet />
       <ThemeToggle />
       <Toaster />
+      <Analytics />
     </QueryClientProvider>
   );
 }
