@@ -140,7 +140,7 @@ export function Navbar() {
                   !link.href.startsWith("/#") ? (
                     <Link
                       key={link.href}
-                      to={link.href as "/badal-umroh" | "/karir"}
+                      to={link.href as "/badal-umroh" | "/karir" | "/documentation"}
                       onClick={() => setOpen(false)}
                       className="rounded-lg px-3 py-3 text-sm text-white/85 hover:bg-white/10 hover:text-gold"
                     >
