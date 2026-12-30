@@ -139,7 +139,7 @@ function AuthPage() {
                   <Label htmlFor="phone">Nomor WhatsApp (opsional)</Label>
                   <Input id="phone" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="08xxxxxxxxxx" />
                 </div>
-                <Fields email={email} password={password} onEmail={setEmail} onPassword={setPassword} />
+                <Fields label="Email" email={email} password={password} onEmail={setEmail} onPassword={setPassword} />
                 <Button type="submit" variant="gold" className="w-full" disabled={loading}>{loading ? "Memproses..." : "Buat akun"}</Button>
                 <p className="text-xs text-muted-foreground">Akun baru dimulai sebagai Calon Jamaah. Level akun dapat ditingkatkan oleh Admin setelah verifikasi.</p>
               </form>
