@@ -36,6 +36,21 @@ function AuthPage() {
     });
   }, [navigate]);
 
+  const signInWithGoogle = async () => {
+    setLoading(true);
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}/auth`,
+        queryParams: { access_type: "offline", prompt: "select_account" },
+      },
+    });
+    if (error) {
+      setLoading(false);
+      toast.error(error.message);
+    }
+  };
+
   const signIn = async (event: React.FormEvent) => {
     event.preventDefault();
     setLoading(true);
@@ -85,6 +100,20 @@ function AuthPage() {
           <p className="text-sm text-muted-foreground">Sultan Haramain Gresik</p>
         </CardHeader>
         <CardContent>
+          <Button
+            type="button"
+            variant="outline"
+            className="mb-4 w-full"
+            onClick={signInWithGoogle}
+            disabled={loading}
+          >
+            {loading ? "Menghubungkan..." : "Lanjutkan dengan Google"}
+          </Button>
+          <div className="mb-4 flex items-center gap-3 text-xs text-muted-foreground">
+            <span className="h-px flex-1 bg-border" />
+            <span>atau gunakan email</span>
+            <span className="h-px flex-1 bg-border" />
+          </div>
           <Tabs defaultValue="login">
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="login">Masuk</TabsTrigger>
