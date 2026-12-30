@@ -108,7 +108,7 @@ function AuthPage() {
         <CardHeader className="items-center text-center">
           <img src="/sultan-haramain-logo.png" alt="Logo Sultan Haramain Gresik" width={72} height={72} className="mx-auto h-16 w-16 object-contain" />
           <h1 className="mt-3 font-display text-2xl font-semibold text-gradient-gold">Akun Sultan Haramain</h1>
-          <p className="text-sm text-muted-foreground">Satu akun untuk layanan calon jamaah, jamaah, dan mitra.</p>
+          <p className="text-sm text-muted-foreground">Buat akun untuk memulai perjalanan Anda bersama Sultan Haramain.</p>
         </CardHeader>
         <CardContent>
           <Button type="button" variant="outline" className="mb-4 w-full" onClick={signInWithGoogle} disabled={loading}>
@@ -140,7 +140,7 @@ function AuthPage() {
                 </div>
                 <Fields email={email} password={password} onEmail={setEmail} onPassword={setPassword} />
                 <Button type="submit" variant="gold" className="w-full" disabled={loading}>{loading ? "Memproses..." : "Buat akun"}</Button>
-                <p className="text-xs text-muted-foreground">Akun baru dimulai sebagai Calon Jamaah. Status Jamaah dan Mitra diberikan setelah verifikasi oleh admin.</p>
+                <p className="text-xs text-muted-foreground">Akun baru dimulai sebagai Calon Jamaah. Level akun dapat ditingkatkan oleh Admin setelah verifikasi.</p>
               </form>
             </TabsContent>
           </Tabs>
