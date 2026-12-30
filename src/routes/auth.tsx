@@ -125,7 +125,7 @@ function AuthPage() {
             </TabsList>
             <TabsContent value="login">
               <form onSubmit={signIn} className="mt-4 space-y-4">
-                <Fields email={email} password={password} onEmail={setEmail} onPassword={setPassword} />
+                <Fields label="Email atau username Mitra" email={email} password={password} onEmail={setEmail} onPassword={setPassword} />
                 <Button type="submit" variant="gold" className="w-full" disabled={loading}>{loading ? "Memproses..." : "Masuk"}</Button>
               </form>
             </TabsContent>
@@ -151,7 +151,8 @@ function AuthPage() {
   );
 }
 
-function Fields({ email, password, onEmail, onPassword }: {
+function Fields({ label, email, password, onEmail, onPassword }: {
+  label: string;
   email: string;
   password: string;
   onEmail: (value: string) => void;
