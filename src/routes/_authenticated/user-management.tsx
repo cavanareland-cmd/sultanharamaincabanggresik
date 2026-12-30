@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, Check, Link2, RefreshCw, Search, ShieldCheck, UserRound, Users, X, KeyRound, UserPlus } from "lucide-react";
+import { ArrowLeft, Link2, RefreshCw, Search, UserRound, Users, KeyRound, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -20,9 +20,8 @@ export const Route = createFileRoute("/_authenticated/user-management")({
   component: UserManagementPage,
 });
 
-type Profile = { user_id: string; full_name: string; phone: string; created_at: string };
+type Profile = { user_id: string; full_name: string; phone: string; username: string | null; created_at: string };
 type Jamaah = { id: string; full_name: string; whatsapp_number: string; label_number: string | null; departure_date: string | null; user_id: string | null };
-type Application = { id: string; user_id: string; referred_by_code: string | null; motivation: string | null; status: string; submitted_at: string; review_notes: string | null };
 
 const roleLabel: Record<string, string> = {
   admin: "Admin", calon_jamaah: "Calon Jamaah", jamaah: "Jamaah", mitra: "Mitra", user: "Calon Jamaah",
@@ -34,7 +33,6 @@ function UserManagementPage() {
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [roles, setRoles] = useState<Record<string, string[]>>({});
   const [jamaah, setJamaah] = useState<Jamaah[]>([]);
-  const [applications, setApplications] = useState<Application[]>([]);
   const [selectedUsers, setSelectedUsers] = useState<Record<string, string>>({});
   const [search, setSearch] = useState("");
   const [mitraName, setMitraName] = useState("");
@@ -53,27 +51,24 @@ function UserManagementPage() {
     if (roleError || !adminRole) { setIsAdmin(false); setLoading(false); return; }
     setAdminId(authData.user.id);
     setIsAdmin(true);
-    const [profileResult, roleResult, jamaahResult, applicationResult] = await Promise.all([
-      db.from("profiles").select("user_id,full_name,phone,created_at").order("created_at", { ascending: false }),
+    const [profileResult, roleResult, jamaahResult] = await Promise.all([
+      db.from("profiles").select("user_id,full_name,phone,username,created_at").order("created_at", { ascending: false }),
       db.from("user_roles").select("user_id,role"),
       db.from("jamaah").select("id,full_name,whatsapp_number,label_number,departure_date,user_id").order("full_name"),
-      db.from("partner_applications").select("id,user_id,referred_by_code,motivation,status,submitted_at,review_notes").order("submitted_at", { ascending: false }),
     ]);
-    const firstError = profileResult.error || roleResult.error || jamaahResult.error || applicationResult.error;
+    const firstError = profileResult.error || roleResult.error || jamaahResult.error;
     if (firstError) toast.error("Sebagian data tidak dapat dimuat: " + firstError.message);
     setProfiles((profileResult.data ?? []) as Profile[]);
     const mapped: Record<string, string[]> = {};
     for (const row of (roleResult.data ?? []) as {user_id:string;role:string}[]) mapped[row.user_id] = [...(mapped[row.user_id] ?? []), row.role];
     setRoles(mapped);
     setJamaah((jamaahResult.data ?? []) as Jamaah[]);
-    setApplications((applicationResult.data ?? []) as Application[]);
     setLoading(false);
   }, []);
 
   useEffect(() => { void load(); }, [load]);
 
-  const filteredProfiles = useMemo(() => profiles.filter((p) => (p.full_name + " " + p.phone + " " + p.user_id).toLowerCase().includes(search.toLowerCase())), [profiles, search]);
-  const pending = applications.filter((a) => a.status === "pending");
+  const filteredProfiles = useMemo(() => profiles.filter((p) => (p.full_name + " " + p.phone + " " + (p.username ?? "") + " " + p.user_id).toLowerCase().includes(search.toLowerCase())), [profiles, search]);
 
   const linkJamaah = async (record: Jamaah) => {
     const userId = selectedUsers[record.id];
@@ -93,7 +88,7 @@ function UserManagementPage() {
     setBusy("");
   };
 
-  const createMitra = async (event: React.FormEvent<HTMLFormElement>) => {
+  const createMitra = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setCreatedCredentials(null);
     const username = mitraUsername.trim().toLowerCase();
@@ -107,20 +102,6 @@ function UserManagementPage() {
     setMitraName(""); setMitraUsername(""); setMitraPhone(""); setMitraPassword("");
     toast.success("Akun Mitra berhasil dibuat dan siap digunakan.");
     await load();
-  };
-
-  const reviewApplication = async (application: Application, decision: "approved" | "rejected") => {
-    setBusy(application.id);
-    if (decision === "approved") {
-      const { error: partnerError } = await db.from("partners").upsert({ user_id: application.user_id, status: "active", approved_at: new Date().toISOString(), approved_by: adminId }, { onConflict: "user_id" });
-      if (partnerError) { toast.error("Gagal membuat data mitra: " + partnerError.message); setBusy(""); return; }
-      const { error: roleError } = await db.from("user_roles").upsert({ user_id: application.user_id, role: "mitra" }, { onConflict: "user_id,role", ignoreDuplicates: true });
-      if (roleError) { toast.error("Data mitra dibuat, tetapi peran belum berhasil diberikan: " + roleError.message); setBusy(""); await load(); return; }
-    }
-    const { error } = await db.from("partner_applications").update({ status: decision, reviewed_at: new Date().toISOString(), reviewed_by: adminId }).eq("id", application.id).eq("status", "pending");
-    if (error) toast.error("Gagal menyimpan keputusan: " + error.message);
-    else { toast.success(decision === "approved" ? "Permohonan mitra disetujui." : "Permohonan mitra ditolak."); await load(); }
-    setBusy("");
   };
 
   return (
@@ -137,16 +118,15 @@ function UserManagementPage() {
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
         {isAdmin === false ? <Card className="border-destructive/40"><CardHeader><CardTitle>Akses admin diperlukan</CardTitle><CardDescription>Halaman ini hanya dapat digunakan oleh akun dengan peran Admin.</CardDescription></CardHeader><CardContent><Button asChild variant="outline"><Link to="/account">Kembali ke akun</Link></Button></CardContent></Card> : null}
         {isAdmin === true ? <>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2">
             <Card><CardContent className="flex items-center gap-3 p-4"><Users className="size-8 text-gold"/><div><p className="text-2xl font-semibold">{profiles.length}</p><p className="text-xs text-muted-foreground">Akun terdaftar</p></div></CardContent></Card>
             <Card><CardContent className="flex items-center gap-3 p-4"><Link2 className="size-8 text-gold"/><div><p className="text-2xl font-semibold">{jamaah.filter(j=>j.user_id).length}/{jamaah.length}</p><p className="text-xs text-muted-foreground">Data jamaah tertaut</p></div></CardContent></Card>
-            <Card><CardContent className="flex items-center gap-3 p-4"><ShieldCheck className="size-8 text-gold"/><div><p className="text-2xl font-semibold">{pending.length}</p><p className="text-xs text-muted-foreground">Permohonan mitra menunggu</p></div></CardContent></Card>
           </div>
           <Tabs defaultValue="accounts">
             <TabsList className="flex h-auto flex-wrap"><TabsTrigger value="accounts">Akun pengguna</TabsTrigger><TabsTrigger value="jamaah">Tautkan jamaah</TabsTrigger><TabsTrigger value="create-mitra">Buat akun Mitra</TabsTrigger></TabsList>
             <TabsContent value="accounts" className="mt-5 space-y-4">
               <div className="relative max-w-md"><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"/><Input className="pl-9" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Cari nama, WhatsApp, atau ID akun"/></div>
-              {loading ? <p className="text-sm text-muted-foreground">Memuat akun...</p> : filteredProfiles.map(profile=><Card key={profile.user_id}><CardContent className="flex flex-wrap items-center justify-between gap-3 p-4"><div className="flex min-w-0 items-center gap-3"><div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gold/10 text-gold"><UserRound className="size-5"/></div><div className="min-w-0"><p className="font-semibold">{profile.full_name || "Nama belum diisi"}</p><p className="text-xs text-muted-foreground">{profile.phone || "WhatsApp belum diisi"}</p><p className="max-w-[65vw] truncate text-[10px] text-muted-foreground">{profile.user_id}</p></div></div><div className="flex flex-wrap gap-1">{(roles[profile.user_id] ?? ["calon_jamaah"]).map(role=><Badge key={role} variant={role==="admin"?"gold":"secondary"}>{roleLabel[role] ?? role}</Badge>)}</div></CardContent></Card>)}
+              {loading ? <p className="text-sm text-muted-foreground">Memuat akun...</p> : filteredProfiles.map(profile=><Card key={profile.user_id}><CardContent className="flex flex-wrap items-center justify-between gap-3 p-4"><div className="flex min-w-0 items-center gap-3"><div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gold/10 text-gold"><UserRound className="size-5"/></div><div className="min-w-0"><p className="font-semibold">{profile.full_name || "Nama belum diisi"}</p><p className="text-xs text-muted-foreground">{profile.phone || "WhatsApp belum diisi"}{profile.username ? " · @" + profile.username : ""}</p><p className="max-w-[65vw] truncate text-[10px] text-muted-foreground">{profile.user_id}</p></div></div><div className="flex flex-wrap gap-1">{(roles[profile.user_id] ?? ["calon_jamaah"]).map(role=><Badge key={role} variant={role==="admin"?"gold":"secondary"}>{roleLabel[role] ?? role}</Badge>)}</div></CardContent></Card>)}
             </TabsContent>
             <TabsContent value="jamaah" className="mt-5 space-y-3">
               <p className="text-sm text-muted-foreground">Pilih akun yang benar-benar milik jamaah tersebut. Setiap data jamaah hanya dapat ditautkan ke satu akun.</p>
