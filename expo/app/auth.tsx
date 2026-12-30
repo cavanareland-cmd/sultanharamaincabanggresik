@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import * as Linking from "expo-linking";
+import * as WebBrowser from "expo-web-browser";
 
 import { Text } from "@/components/ui/Text";
 import { useAuth } from "@/contexts/AuthContext";
@@ -118,6 +119,51 @@ export default function AuthScreen() {
 
     if (error) setErrorMessage(error.message);
     else setNotice("Berhasil masuk.");
+  };
+
+  const handleGoogleSignIn = async () => {
+    clearFeedback();
+    if (!isSupabaseConfigured) {
+      setErrorMessage("Konfigurasi Supabase belum lengkap. Google Sign-In belum dapat dijalankan.");
+      return;
+    }
+
+    setBusy(true);
+    try {
+      const redirectTo = Linking.createURL("auth/callback");
+      const { data, error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo,
+          skipBrowserRedirect: true,
+        },
+      });
+
+      if (error) throw error;
+      if (!data.url) throw new Error("URL autentikasi Google tidak tersedia.");
+
+      const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
+      if (result.type === "success") {
+        const callbackUrl = new URL(result.url);
+        const callbackError =
+          callbackUrl.searchParams.get("error_description") ||
+          callbackUrl.searchParams.get("error");
+        if (callbackError) throw new Error(callbackError);
+
+        const code = callbackUrl.searchParams.get("code");
+        if (!code) throw new Error("Kode autentikasi tidak ditemukan. Silakan coba lagi.");
+
+        const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
+        if (exchangeError) throw exchangeError;
+        setNotice("Berhasil masuk dengan Google.");
+      } else if (result.type === "error") {
+        throw new Error("Google Sign-In gagal dibuka. Silakan coba lagi.");
+      }
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : "Tidak dapat masuk dengan Google.");
+    } finally {
+      setBusy(false);
+    }
   };
 
   const handleSignUp = async () => {
@@ -321,6 +367,23 @@ export default function AuthScreen() {
                 >
                   <Text className="font-semibold">Daftar</Text>
                 </Pressable>
+              </View>
+
+              <Pressable
+                onPress={() => void handleGoogleSignIn()}
+                disabled={busy || !isSupabaseConfigured}
+                className="min-h-12 flex-row items-center justify-center rounded-xl border border-border bg-background px-4"
+                style={{ opacity: busy || !isSupabaseConfigured ? 0.6 : 1 }}
+              >
+                <Text className="mr-3 text-lg font-bold text-primary">G</Text>
+                <Text className="font-semibold">
+                  {busy ? "Menghubungkan…" : "Lanjutkan dengan Google"}
+                </Text>
+              </Pressable>
+              <View className="flex-row items-center gap-3">
+                <View className="h-px flex-1 bg-border" />
+                <Text className="text-xs text-muted-foreground">atau gunakan email</Text>
+                <View className="h-px flex-1 bg-border" />
               </View>
 
               {mode === "signup" ? (
