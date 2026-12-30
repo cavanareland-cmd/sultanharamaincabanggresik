@@ -132,13 +132,15 @@ export default function AuthScreen() {
       return;
     }
     if (!email.trim() || !password) {
-      setErrorMessage("Masukkan email dan password.");
+      setErrorMessage("Masukkan email/username Mitra dan password.");
       return;
     }
 
     setBusy(true);
+    const loginIdentifier = email.trim().toLowerCase();
+    const loginEmail = loginIdentifier.includes("@") ? loginIdentifier : `${loginIdentifier}@mitra-login.sultanharamaingresik.invalid`;
     const { error } = await supabase.auth.signInWithPassword({
-      email: email.trim().toLowerCase(),
+      email: loginEmail,
       password,
     });
     setBusy(false);
@@ -439,8 +441,8 @@ export default function AuthScreen() {
               ) : null}
 
               <View className="gap-2">
-                <Text className="font-medium">Email</Text>
-                <TextInput value={email} onChangeText={setEmail} placeholder="nama@email.com" placeholderTextColor={colors.mutedForeground} autoCapitalize="none" keyboardType="email-address" autoComplete="email" style={inputStyle} />
+                <Text className="font-medium">Email atau username Mitra</Text>
+                <TextInput value={email} onChangeText={setEmail} placeholder="nama@email.com atau username" placeholderTextColor={colors.mutedForeground} autoCapitalize="none" keyboardType="email-address" autoComplete="email" style={inputStyle} />
               </View>
               <View className="gap-2">
                 <Text className="font-medium">Password</Text>
