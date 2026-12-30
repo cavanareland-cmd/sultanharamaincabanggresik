@@ -91,12 +91,12 @@ function UserManagementPage() {
   const reviewApplication = async (application: Application, decision: "approved" | "rejected") => {
     setBusy(application.id);
     if (decision === "approved") {
-      const { error: partnerError } = await db.from("partners").upsert({ user_id: application.user_id, status: "active", approved_at: new Date().toISOString() }, { onConflict: "user_id" });
+      const { error: partnerError } = await db.from("partners").upsert({ user_id: application.user_id, status: "active", approved_at: new Date().toISOString(), approved_by: adminId }, { onConflict: "user_id" });
       if (partnerError) { toast.error("Gagal membuat data mitra: " + partnerError.message); setBusy(""); return; }
       const { error: roleError } = await db.from("user_roles").upsert({ user_id: application.user_id, role: "mitra" }, { onConflict: "user_id,role", ignoreDuplicates: true });
       if (roleError) { toast.error("Data mitra dibuat, tetapi peran belum berhasil diberikan: " + roleError.message); setBusy(""); await load(); return; }
     }
-    const { error } = await db.from("partner_applications").update({ status: decision, reviewed_at: new Date().toISOString() }).eq("id", application.id).eq("status", "pending");
+    const { error } = await db.from("partner_applications").update({ status: decision, reviewed_at: new Date().toISOString(), reviewed_by: adminId }).eq("id", application.id).eq("status", "pending");
     if (error) toast.error("Gagal menyimpan keputusan: " + error.message);
     else { toast.success(decision === "approved" ? "Permohonan mitra disetujui." : "Permohonan mitra ditolak."); await load(); }
     setBusy("");
