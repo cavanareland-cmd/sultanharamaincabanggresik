@@ -1,8 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
-import logoAsset from "@/assets/logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -66,7 +65,7 @@ function AuthPage() {
     }
   };
 
-  const signIn = async (event: React.FormEvent) => {
+  const signIn = async (event: FormEvent) => {
     event.preventDefault();
     setLoading(true);
     const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -79,7 +78,7 @@ function AuthPage() {
     setLoading(false);
   };
 
-  const signUp = async (event: React.FormEvent) => {
+  const signUp = async (event: FormEvent) => {
     event.preventDefault();
     setLoading(true);
     const { data, error } = await supabase.auth.signUp({
@@ -107,7 +106,7 @@ function AuthPage() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
       <Card className="w-full max-w-md border-border/70 bg-gradient-surface shadow-deep">
         <CardHeader className="items-center text-center">
-          <img src={logoAsset.url} alt="Logo Sultan Haramain Gresik" width={72} height={72} className="mx-auto h-16 w-16 object-contain" />
+          <img src="/sultan-haramain-logo.png" alt="Logo Sultan Haramain Gresik" width={72} height={72} className="mx-auto h-16 w-16 object-contain" />
           <h1 className="mt-3 font-display text-2xl font-semibold text-gradient-gold">Akun Sultan Haramain</h1>
           <p className="text-sm text-muted-foreground">Satu akun untuk layanan calon jamaah, jamaah, dan mitra.</p>
         </CardHeader>
