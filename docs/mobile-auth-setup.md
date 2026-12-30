@@ -37,8 +37,9 @@ The Expo account screen includes a Google sign-in action using Supabase OAuth wi
 3. Add this exact Authorized redirect URI in the Google OAuth client:
    `https://qgbrtwguscafytztakoc.supabase.co/auth/v1/callback`
 4. In Supabase Dashboard → Authentication → Providers → Google, enable Google and enter the Google Web Client ID and Client Secret. Save the settings.
-5. In Supabase Dashboard → Authentication → URL Configuration → Redirect URLs, allow:
-   `sultanharamain://auth/callback`
+5. In Supabase Dashboard → Authentication → URL Configuration → Redirect URLs, allow both:
+   - `sultanharamain://auth/callback` (Expo mobile)
+   - `https://www.sultanharamaingresik.com/auth` (website Google sign-in return URL)
 6. Keep the app scheme `sultanharamain` in `expo/app.json`. A native app binary rebuild is required if the scheme changes.
 7. Test sign-in on an installed Android development/preview build and on web. Confirm that the browser returns to the app and the Supabase session is restored.
 
