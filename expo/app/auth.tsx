@@ -441,8 +441,8 @@ export default function AuthScreen() {
               ) : null}
 
               <View className="gap-2">
-                <Text className="font-medium">Email atau username Mitra</Text>
-                <TextInput value={email} onChangeText={setEmail} placeholder="nama@email.com atau username" placeholderTextColor={colors.mutedForeground} autoCapitalize="none" keyboardType="email-address" autoComplete="email" style={inputStyle} />
+                <Text className="font-medium">{mode === "signup" ? "Email" : "Email atau username Mitra"}</Text>
+                <TextInput value={email} onChangeText={setEmail} placeholder={mode === "signup" ? "nama@email.com" : "nama@email.com atau username"} placeholderTextColor={colors.mutedForeground} autoCapitalize="none" keyboardType="email-address" autoComplete="email" style={inputStyle} />
               </View>
               <View className="gap-2">
                 <Text className="font-medium">Password</Text>
