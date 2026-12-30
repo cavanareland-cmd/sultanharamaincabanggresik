@@ -191,8 +191,8 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  header: { minHeight: 88, paddingHorizontal: 20, paddingBottom: 12, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  logo: { width: 206, height: 58 },
+  header: { minHeight: 88, paddingLeft: 12, paddingRight: 16, paddingBottom: 12, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  logo: { width: 206, height: 58, marginLeft: -4, alignSelf: "flex-start" },
   headerActions: { flexDirection: "row", alignItems: "center", gap: 12 },
   headerIcon: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: "#f8efd9" },
   profileButton: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: BRAND_GREEN },
