@@ -82,8 +82,15 @@ function UserManagementPage() {
       await db.from("jamaah").update({ user_id: null, account_linked_at: null, account_linked_by: null }).eq("id", record.id).eq("user_id", userId);
       toast.error("Peran Jamaah gagal diberikan; tautan dibatalkan: " + roleError.message);
     } else {
-      toast.success("Akun berhasil ditautkan ke data jamaah.");
-      await load();
+      const { error: previousRoleError } = await db.from("user_roles").delete().eq("user_id", userId).eq("role", "calon_jamaah");
+      if (previousRoleError) {
+        await db.from("user_roles").delete().eq("user_id", userId).eq("role", "jamaah");
+        await db.from("jamaah").update({ user_id: null, account_linked_at: null, account_linked_by: null }).eq("id", record.id).eq("user_id", userId);
+        toast.error("Perubahan level akun gagal diselesaikan: " + previousRoleError.message);
+      } else {
+        toast.success("Akun berhasil ditautkan dan levelnya ditingkatkan menjadi Jamaah.");
+        await load();
+      }
     }
     setBusy("");
   };
