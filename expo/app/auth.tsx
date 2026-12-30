@@ -34,6 +34,8 @@ export default function AuthScreen() {
   const [busy, setBusy] = useState(false);
   const [profileLoading, setProfileLoading] = useState(false);
   const [profileName, setProfileName] = useState("");
+  const [accountRoles, setAccountRoles] = useState<string[]>([]);
+  const [rolesLoading, setRolesLoading] = useState(false);
   const [notice, setNotice] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -92,6 +94,30 @@ export default function AuthScreen() {
     return () => {
       active = false;
     };
+  }, [user, resetMode]);
+
+  useEffect(() => {
+    if (!user || resetMode) {
+      setAccountRoles([]);
+      return;
+    }
+    let active = true;
+    setRolesLoading(true);
+    void supabase
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", user.id)
+      .then(({ data, error }) => {
+        if (!active) return;
+        if (error) {
+          setErrorMessage("Level akun belum dapat dimuat. Silakan coba lagi.");
+        } else {
+          const roles = (data ?? []).map((item) => item.role as string);
+          setAccountRoles(roles.length ? roles : ["calon_jamaah"]);
+        }
+        setRolesLoading(false);
+      });
+    return () => { active = false; };
   }, [user, resetMode]);
 
   const clearFeedback = () => {
@@ -276,7 +302,7 @@ export default function AuthScreen() {
             <Text className="text-sm font-semibold tracking-widest text-primary">SULTAN HARAMAIN</Text>
             <Text variant="title" className="mt-2 text-3xl">Akun Anda</Text>
             <Text className="mt-2 text-muted-foreground">
-              Satu akun untuk layanan User, Jamaah, dan Mitra.
+              Satu akun untuk layanan Calon Jamaah, Jamaah, dan Mitra.
             </Text>
           </View>
 
@@ -331,9 +357,22 @@ export default function AuthScreen() {
                 <Text className="mt-1 text-sm text-muted-foreground">{user.email}</Text>
               </View>
               <View className="rounded-xl bg-secondary p-4">
-                <Text className="font-semibold">Status akun: User</Text>
-                <Text className="mt-1 text-sm text-muted-foreground">
-                  Status Jamaah mengikuti transaksi paket yang terverifikasi. Akses Mitra baru tersedia setelah permohonan disetujui Admin.
+                <Text className="font-semibold">Level akses akun</Text>
+                {rolesLoading ? (
+                  <Text className="mt-2 text-sm text-muted-foreground">Memuat level akun…</Text>
+                ) : (
+                  <View className="mt-3 flex-row flex-wrap gap-2">
+                    {accountRoles.map((role) => (
+                      <View key={role} className="rounded-full border border-primary/30 bg-background px-3 py-1.5">
+                        <Text className="text-xs font-semibold text-primary">
+                          {role === "admin" ? "Admin" : role === "mitra" ? "Mitra" : role === "jamaah" ? "Jamaah" : role === "calon_jamaah" || role === "user" ? "Calon Jamaah" : role}
+                        </Text>
+                      </View>
+                    ))}
+                  </View>
+                )}
+                <Text className="mt-3 text-sm text-muted-foreground">
+                  Level Jamaah diberikan setelah data keberangkatan diverifikasi. Akses Mitra aktif setelah permohonan disetujui Admin.
                 </Text>
               </View>
               <Pressable
@@ -425,7 +464,7 @@ export default function AuthScreen() {
                 </Pressable>
               ) : (
                 <Text className="text-center text-xs text-muted-foreground">
-                  Dengan mendaftar, Anda membuat akun User. Pendaftaran tidak otomatis memberikan akses Jamaah atau Mitra.
+                  Dengan mendaftar, Anda membuat akun User. Akun baru dimulai sebagai Calon Jamaah. Akses Jamaah dan Mitra diberikan setelah verifikasi Admin.
                 </Text>
               )}
             </View>
