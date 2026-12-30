@@ -1,13 +1,11 @@
 import { useRef, useState } from "react";
 import { PackagesList } from "@/components/mobile/PackagesList";
 import { Image, Linking, Pressable, ScrollView, StyleSheet, View } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
 import { StatusBar } from "expo-status-bar";
 import { SymbolView, type SFSymbol } from "expo-symbols";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 
-import { DisplayText } from "@/components/ui/DisplayText";
 import { Text } from "@/components/ui/Text";
 import { symbolProps } from "@/lib/symbols";
 import { space, useThemeColors } from "@/lib/theme";
@@ -72,7 +70,7 @@ export default function HomeScreen() {
     }
   };
 
-  const scrollToPackages = () => scrollRef.current?.scrollTo({ y: 610, animated: true });
+  const scrollToPackages = () => scrollRef.current?.scrollTo({ y: 280, animated: true });
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
@@ -96,38 +94,6 @@ export default function HomeScreen() {
             <Pressable accessibilityRole="button" accessibilityLabel="Masuk ke akun" onPress={() => router.push("/auth")} style={styles.profileButton}>
               <SymbolView {...symbolProps("person")} size={21} tintColor="#ffffff" />
             </Pressable>
-          </View>
-        </View>
-
-        <View style={styles.heroWrap}>
-          <Image
-            source={require("../assets/hero-haramain.jpg")}
-            resizeMode="cover"
-            accessibilityLabel="Suasana Masjidil Haram"
-            style={StyleSheet.absoluteFill}
-          />
-          <LinearGradient
-            colors={["rgba(255,255,255,0.03)", "rgba(255,255,255,0.93)"]}
-            locations={[0.24, 1]}
-            style={StyleSheet.absoluteFill}
-          />
-          <View style={styles.heroContent}>
-            <Text style={styles.eyebrow}>SAHABAT PERJALANAN IBADAH ANDA</Text>
-            <DisplayText size={34} weight="700" letterSpacing={-0.7} style={styles.heroTitle}>
-              Bersama Menuju\nTanah Suci
-            </DisplayText>
-            <Text style={styles.heroDescription}>
-              Ibadah nyaman, pelayanan sepenuh hati.
-            </Text>
-            <Pressable onPress={() => void openWebsite("/tentang-kami")} style={styles.heroButton}>
-              <Text style={styles.heroButtonText}>Tentang Kami</Text>
-              <SymbolView {...symbolProps("arrow.right")} size={17} tintColor="#ffffff" />
-            </Pressable>
-          </View>
-          <View style={styles.heroDots}>
-            <View style={[styles.dot, styles.activeDot]} />
-            <View style={styles.dot} />
-            <View style={styles.dot} />
           </View>
         </View>
 
@@ -230,16 +196,6 @@ const styles = StyleSheet.create({
   headerActions: { flexDirection: "row", alignItems: "center", gap: 12 },
   headerIcon: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: "#f8efd9" },
   profileButton: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: BRAND_GREEN },
-  heroWrap: { marginHorizontal: 16, marginTop: 14, height: 330, borderRadius: 24, overflow: "hidden", backgroundColor: "#e9eee9" },
-  heroContent: { flex: 1, justifyContent: "flex-end", padding: 22, paddingBottom: 40 },
-  eyebrow: { color: BRAND_GREEN, fontSize: 10, fontWeight: "800", letterSpacing: 1.4, marginBottom: 10 },
-  heroTitle: { color: BRAND_DARK, lineHeight: 39 },
-  heroDescription: { color: "#313b36", fontSize: 14, marginTop: 8, maxWidth: 245 },
-  heroButton: { marginTop: 16, minHeight: 43, alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: BRAND_GREEN, borderRadius: 24, paddingHorizontal: 18 },
-  heroButtonText: { color: "#ffffff", fontSize: 13, fontWeight: "700" },
-  heroDots: { position: "absolute", bottom: 14, alignSelf: "center", flexDirection: "row", gap: 7 },
-  dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: "rgba(255,255,255,0.8)" },
-  activeDot: { width: 19, backgroundColor: BRAND_GREEN },
   quickGrid: { marginHorizontal: 16, marginTop: 16, paddingVertical: 16, paddingHorizontal: 8, flexDirection: "row", gap: 5, backgroundColor: "#fdfaf3", borderRadius: 20, borderWidth: 1, borderColor: "#d8bd7b" },
   quickAction: { flex: 1, minWidth: 0, alignItems: "center", paddingVertical: 5, borderRadius: 14 },
   pressed: { opacity: 0.72 },
