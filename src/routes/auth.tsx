@@ -68,7 +68,8 @@ function AuthPage() {
   const signIn = async (event: FormEvent) => {
     event.preventDefault();
     setLoading(true);
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const loginEmail = email.includes("@") ? email.trim().toLowerCase() : `${email.trim().toLowerCase()}@mitra-login.sultanharamaingresik.invalid`;
+    const { error } = await supabase.auth.signInWithPassword({ email: loginEmail, password });
     if (error) {
       setLoading(false);
       toast.error(error.message);
@@ -159,8 +160,8 @@ function Fields({ email, password, onEmail, onPassword }: {
   return (
     <>
       <div className="space-y-2">
-        <Label htmlFor="email">Email</Label>
-        <Input id="email" type="email" required value={email} onChange={(event) => onEmail(event.target.value)} placeholder="nama@email.com" />
+        <Label htmlFor="email">Email atau username Mitra</Label>
+        <Input id="email" type="email" required value={email} onChange={(event) => onEmail(event.target.value)} placeholder="nama@email.com atau username" />
       </div>
       <div className="space-y-2">
         <Label htmlFor="password">Password</Label>
