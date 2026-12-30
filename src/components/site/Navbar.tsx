@@ -25,7 +25,7 @@ export function Navbar() {
             className="h-12 w-12 object-contain sm:h-14 sm:w-14"
           />
           <span className="leading-tight">
-            <span className="block font-display text-lg font-semibold tracking-wide text-white sm:text-xl">
+            <span className="block font-display text-lg font-semibold tracking-wide text-foreground sm:text-xl">
               Sultan Haramain
             </span>
             <span className="block text-xs font-semibold text-gold">
@@ -36,7 +36,7 @@ export function Navbar() {
 
         <nav
           aria-label="Navigasi utama"
-          className="hidden items-center gap-1 rounded-full border border-white/20 bg-black/35 p-1.5 shadow-2xl backdrop-blur-xl lg:flex"
+          className="hidden items-center gap-1 rounded-full border border-foreground/20 bg-muted/60 p-1.5 shadow-2xl backdrop-blur-xl lg:flex"
         >
           {NAV_LINKS.filter(
             (link) =>
@@ -48,7 +48,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="rounded-full px-4 py-2.5 text-[13px] font-medium text-white/85 transition hover:bg-white/10 hover:text-gold"
+              className="rounded-full px-4 py-2.5 text-[13px] font-medium text-foreground/85 transition hover:bg-foreground/10 hover:text-gold"
             >
               {link.label}
             </a>
@@ -56,14 +56,14 @@ export function Navbar() {
 
           <Link
             to="/badal-umroh"
-            className="rounded-full px-4 py-2.5 text-[13px] font-medium text-white/85 transition hover:bg-white/10 hover:text-gold"
+            className="rounded-full px-4 py-2.5 text-[13px] font-medium text-foreground/85 transition hover:bg-foreground/10 hover:text-gold"
           >
             Badal Umroh
           </Link>
 
           <Link
             to="/karir"
-            className="rounded-full px-4 py-2.5 text-[13px] font-medium text-white/85 transition hover:bg-white/10 hover:text-gold"
+            className="rounded-full px-4 py-2.5 text-[13px] font-medium text-foreground/85 transition hover:bg-foreground/10 hover:text-gold"
           >
             Karir
           </Link>
@@ -72,8 +72,8 @@ export function Navbar() {
             to="/label-center"
             activeOptions={{ exact: true }}
             activeProps={{ className: "bg-primary/15 text-primary" }}
-            inactiveProps={{ className: "text-white/85" }}
-            className="rounded-full px-3 py-2.5 text-[13px] font-medium transition hover:bg-white/10 hover:text-gold"
+            inactiveProps={{ className: "text-foreground/85" }}
+            className="rounded-full px-3 py-2.5 text-[13px] font-medium transition hover:bg-foreground/10 hover:text-gold"
           >
             Label Koper
           </Link>
@@ -84,7 +84,7 @@ export function Navbar() {
             asChild
             variant="outlineGold"
             size="icon"
-            className="hidden rounded-full border-white/25 bg-black/30 text-white hover:bg-white/10 sm:inline-flex"
+            className="hidden rounded-full border-foreground/25 bg-muted/60 text-foreground hover:bg-foreground/10 sm:inline-flex"
             aria-label="Hubungi melalui WhatsApp"
           >
             <a
@@ -116,7 +116,7 @@ export function Navbar() {
               <Button
                 variant="outlineGold"
                 size="icon"
-                className="rounded-full border-white/25 bg-black/30 text-white hover:bg-white/10 lg:hidden"
+                className="rounded-full border-foreground/25 bg-muted/60 text-foreground hover:bg-foreground/10 lg:hidden"
                 aria-label="Buka menu"
               >
                 <Menu className="size-5" />
@@ -125,7 +125,7 @@ export function Navbar() {
 
             <SheetContent
               side="right"
-              className="w-[84vw] border-white/10 bg-brand-panel text-white sm:w-80"
+              className="w-[84vw] border-foreground/10 bg-card text-foreground sm:w-80"
             >
               <SheetTitle className="font-display text-xl text-gold">
                 Sultan Haramain · Gresik
@@ -142,7 +142,7 @@ export function Navbar() {
                       key={link.href}
                       to={link.href as "/badal-umroh" | "/karir" | "/documentation"}
                       onClick={() => setOpen(false)}
-                      className="rounded-lg px-3 py-3 text-sm text-white/85 hover:bg-white/10 hover:text-gold"
+                      className="rounded-lg px-3 py-3 text-sm text-foreground/85 hover:bg-foreground/10 hover:text-gold"
                     >
                       {link.label}
                     </Link>
@@ -151,7 +151,7 @@ export function Navbar() {
                       key={link.href}
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      className="rounded-lg px-3 py-3 text-sm text-white/85 hover:bg-white/10 hover:text-gold"
+                      className="rounded-lg px-3 py-3 text-sm text-foreground/85 hover:bg-foreground/10 hover:text-gold"
                     >
                       {link.label}
                     </a>
@@ -161,7 +161,7 @@ export function Navbar() {
                 <Link
                   to="/label-center"
                   onClick={() => setOpen(false)}
-                  className="rounded-lg px-3 py-3 text-sm text-white/85 transition hover:bg-white/10 hover:text-gold"
+                  className="rounded-lg px-3 py-3 text-sm text-foreground/85 transition hover:bg-foreground/10 hover:text-gold"
                 >
                   Label Koper
                 </Link>
@@ -178,7 +178,7 @@ export function Navbar() {
                 </a>
               </Button>
 
-              <p className="mt-5 text-xs text-white/45">
+              <p className="mt-5 text-xs text-foreground/45">
                 {SITE.phoneDisplay}
               </p>
             </SheetContent>

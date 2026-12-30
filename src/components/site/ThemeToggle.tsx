@@ -8,7 +8,7 @@ export function ThemeToggle() {
 
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    const nextDark = saved ? saved === "dark" : true;
+    const nextDark = saved === "dark";
     document.documentElement.classList.toggle("dark", nextDark);
     setDark(nextDark);
   }, []);

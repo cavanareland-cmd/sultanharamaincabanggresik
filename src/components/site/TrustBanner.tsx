@@ -11,19 +11,19 @@ const PARTNERS = [
 
 export function TrustBanner() {
   return (
-    <section className="relative border-b border-white/[0.08] bg-brand-ink py-14">
+    <section className="relative border-b border-foreground/[0.08] bg-background py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Anti-Fraud Warning Callout */}
-        <div className="relative overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-brand-panel to-amber-500/5 p-5 sm:p-6 backdrop-blur-xl">
+        <div className="relative overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-card to-amber-500/5 p-5 sm:p-6 backdrop-blur-xl">
           <div className="flex items-start gap-3.5">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-brand-gold">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-gold">
               <AlertTriangle className="size-5" />
             </div>
             <div className="text-xs sm:text-sm text-foreground/90 leading-relaxed">
-              <strong className="font-bold text-brand-gold">Keamanan Transaksi Jamaah:</strong>{" "}
+              <strong className="font-bold text-gold">Keamanan Transaksi Jamaah:</strong>{" "}
               Pastikan seluruh proses pendaftaran dan pembayaran hanya dilakukan di kantor cabang resmi kami{" "}
               (<strong>{SITE.address}</strong>) dan ditransfer ke rekening bank atas nama perusahaan resmi{" "}
-              <strong className="text-white underline underline-offset-2">{SITE.company}</strong>.
+              <strong className="text-foreground underline underline-offset-2">{SITE.company}</strong>.
             </div>
           </div>
         </div>
@@ -33,12 +33,12 @@ export function TrustBanner() {
           {PARTNERS.map((partner) => (
             <div
               key={partner.name}
-              className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-brand-panel/75 p-5 text-center shadow-xl backdrop-blur-xl transition-all hover:border-brand-gold/40 hover:bg-brand-panel"
+              className="flex flex-col items-center justify-center rounded-2xl border border-foreground/10 bg-card/75 p-5 text-center shadow-xl backdrop-blur-xl transition-all hover:border-gold/40 hover:bg-card"
             >
-              <span className="text-[10px] uppercase tracking-widest text-brand-gold font-mono">
+              <span className="text-[10px] uppercase tracking-widest text-gold font-mono">
                 {partner.highlight}
               </span>
-              <p className="mt-1 font-display text-lg font-bold text-white tracking-wide">
+              <p className="mt-1 font-display text-lg font-bold text-foreground tracking-wide">
                 {partner.name}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">{partner.note}</p>

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AccountRouteImport } from './routes/account'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BadalUmrohRouteImport } from './routes/badal-umroh'
 import { Route as DocumentationRouteImport } from './routes/documentation'
@@ -18,6 +19,7 @@ import { Route as KarirRouteImport } from './routes/karir'
 import { Route as LabelCenterRouteImport } from './routes/label-center'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedLabelCenterAdminRouteImport } from './routes/_authenticated/label-center-admin'
+import { Route as AuthenticatedUserManagementRouteImport } from './routes/_authenticated/user-management'
 import { Route as ApiMobileV1PackagesRouteImport } from './routes/api/mobile/v1/packages'
 
 const IndexRoute = IndexRouteImport.update({
@@ -27,6 +29,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -65,6 +72,12 @@ const AuthenticatedLabelCenterAdminRoute =
     path: '/label-center-admin',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedUserManagementRoute =
+  AuthenticatedUserManagementRouteImport.update({
+    id: '/user-management',
+    path: '/user-management',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiMobileV1PackagesRoute = ApiMobileV1PackagesRouteImport.update({
   id: '/api/mobile/v1/packages',
   path: '/api/mobile/v1/packages',
@@ -73,6 +86,7 @@ const ApiMobileV1PackagesRoute = ApiMobileV1PackagesRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
   '/badal-umroh': typeof BadalUmrohRoute
   '/documentation': typeof DocumentationRoute
@@ -80,10 +94,12 @@ export interface FileRoutesByFullPath {
   '/label-center': typeof LabelCenterRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/label-center-admin': typeof AuthenticatedLabelCenterAdminRoute
+  '/user-management': typeof AuthenticatedUserManagementRoute
   '/api/mobile/v1/packages': typeof ApiMobileV1PackagesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
   '/badal-umroh': typeof BadalUmrohRoute
   '/documentation': typeof DocumentationRoute
@@ -91,12 +107,14 @@ export interface FileRoutesByTo {
   '/label-center': typeof LabelCenterRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/label-center-admin': typeof AuthenticatedLabelCenterAdminRoute
+  '/user-management': typeof AuthenticatedUserManagementRoute
   '/api/mobile/v1/packages': typeof ApiMobileV1PackagesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
   '/badal-umroh': typeof BadalUmrohRoute
   '/documentation': typeof DocumentationRoute
@@ -104,12 +122,14 @@ export interface FileRoutesById {
   '/label-center': typeof LabelCenterRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/label-center-admin': typeof AuthenticatedLabelCenterAdminRoute
+  '/_authenticated/user-management': typeof AuthenticatedUserManagementRoute
   '/api/mobile/v1/packages': typeof ApiMobileV1PackagesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/account'
     | '/auth'
     | '/badal-umroh'
     | '/documentation'
@@ -117,10 +137,12 @@ export interface FileRouteTypes {
     | '/label-center'
     | '/admin'
     | '/label-center-admin'
+    | '/user-management'
     | '/api/mobile/v1/packages'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/account'
     | '/auth'
     | '/badal-umroh'
     | '/documentation'
@@ -128,11 +150,13 @@ export interface FileRouteTypes {
     | '/label-center'
     | '/admin'
     | '/label-center-admin'
+    | '/user-management'
     | '/api/mobile/v1/packages'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/account'
     | '/auth'
     | '/badal-umroh'
     | '/documentation'
@@ -140,12 +164,14 @@ export interface FileRouteTypes {
     | '/label-center'
     | '/_authenticated/admin'
     | '/_authenticated/label-center-admin'
+    | '/_authenticated/user-management'
     | '/api/mobile/v1/packages'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AccountRoute: typeof AccountRoute
   AuthRoute: typeof AuthRoute
   BadalUmrohRoute: typeof BadalUmrohRoute
   DocumentationRoute: typeof DocumentationRoute
@@ -168,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -219,6 +252,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedLabelCenterAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/user-management': {
+      id: '/_authenticated/user-management'
+      path: '/user-management'
+      fullPath: '/user-management'
+      preLoaderRoute: typeof AuthenticatedUserManagementRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/mobile/v1/packages': {
       id: '/api/mobile/v1/packages'
       path: '/api/mobile/v1/packages'
@@ -232,11 +272,13 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedLabelCenterAdminRoute: typeof AuthenticatedLabelCenterAdminRoute
+  AuthenticatedUserManagementRoute: typeof AuthenticatedUserManagementRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedLabelCenterAdminRoute: AuthenticatedLabelCenterAdminRoute,
+  AuthenticatedUserManagementRoute: AuthenticatedUserManagementRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -245,6 +287,7 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AccountRoute: AccountRoute,
   AuthRoute: AuthRoute,
   BadalUmrohRoute: BadalUmrohRoute,
   DocumentationRoute: DocumentationRoute,

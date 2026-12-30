@@ -28,11 +28,11 @@ export function Testimonials() {
   return (
     <section id="testimoni" className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
       <div className="max-w-2xl">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-brand-gold uppercase tracking-[0.2em]">
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-gold uppercase tracking-[0.2em]">
           <Sparkles className="size-3.5" />
           <span>Pengalaman Nyata Jamaah</span>
         </div>
-        <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+        <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
           Testimoni & <span className="text-gradient-gold">Kisah Jamaah Kami</span>
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -44,17 +44,17 @@ export function Testimonials() {
         {TESTIMONIALS.map((item) => (
           <figure
             key={item.name}
-            className="flex flex-col justify-between rounded-3xl border border-white/10 bg-brand-panel/80 p-6 shadow-2xl backdrop-blur-2xl transition-all duration-300 hover:border-brand-gold/40 hover:-translate-y-1"
+            className="flex flex-col justify-between rounded-3xl border border-foreground/10 bg-card/80 p-6 shadow-2xl backdrop-blur-2xl transition-all duration-300 hover:border-gold/40 hover:-translate-y-1"
           >
             <div>
               {/* Star Rating & Program Tag */}
               <div className="flex items-center justify-between">
-                <div className="flex gap-1 text-brand-gold" aria-label="Rating 5 dari 5 bintang">
+                <div className="flex gap-1 text-gold" aria-label="Rating 5 dari 5 bintang">
                   {Array.from({ length: item.rating }).map((_, i) => (
                     <Star key={i} className="size-3.5 fill-current" />
                   ))}
                 </div>
-                <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] font-mono text-muted-foreground">
+                <span className="rounded-full border border-foreground/10 bg-foreground/5 px-2.5 py-0.5 text-[10px] font-mono text-muted-foreground">
                   {item.program}
                 </span>
               </div>
@@ -66,14 +66,14 @@ export function Testimonials() {
             </div>
 
             {/* Author Footer */}
-            <figcaption className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
+            <figcaption className="mt-6 flex items-center justify-between border-t border-foreground/10 pt-4">
               <div>
-                <span className="block font-display text-base font-bold text-white">
+                <span className="block font-display text-base font-bold text-foreground">
                   {item.name}
                 </span>
                 <span className="block text-[11px] text-muted-foreground">{item.city}</span>
               </div>
-              <div className="flex items-center gap-1 text-[11px] font-medium text-[#25D366]">
+              <div className="flex items-center gap-1 text-[11px] font-medium text-gold">
                 <CheckCircle2 className="size-3.5" />
                 <span>Terverifikasi</span>
               </div>

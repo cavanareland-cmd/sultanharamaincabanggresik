@@ -10,7 +10,7 @@ export function Hero({ title, subtitle, children }: HeroProps) {
   return (
     <section id="beranda" className="sh-hero relative isolate overflow-hidden">
       <img src={heroImage} alt="Suasana Masjidil Haram dan Tanah Suci" width={1920} height={1088} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(3,26,20,.94)_0%,rgba(3,26,20,.78)_34%,rgba(3,26,20,.25)_70%,rgba(3,26,20,.08)_100%),linear-gradient(0deg,var(--color-brand-ink)_0%,transparent_34%,rgba(3,26,20,.18)_100%)]" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,0,0,.94)_0%,rgba(0,0,0,.78)_34%,rgba(0,0,0,.25)_70%,rgba(0,0,0,.08)_100%),linear-gradient(0deg,rgba(0,0,0,.7)_0%,transparent_34%,rgba(0,0,0,.18)_100%)]" />
       <div className="mx-auto flex min-h-[590px] max-w-[1500px] items-center px-5 pb-20 pt-20 sm:px-8 lg:min-h-[650px] lg:px-12 lg:pb-28">
         <div className="max-w-3xl">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/50 bg-black/35 px-4 py-2 text-xs font-semibold tracking-wide text-gold shadow-lg backdrop-blur-md sm:text-sm"><Sparkles className="size-4" /> Sultan Haramain Elegance</p>

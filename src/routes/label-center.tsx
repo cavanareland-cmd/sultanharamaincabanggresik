@@ -151,11 +151,11 @@ function PublicLabelCenterPage() {
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-0 overflow-hidden rounded-xl border border-[#f0dfc8] bg-[#fff7eb] text-[10px] font-semibold text-[#67452d] shadow-sm">
             <span className="px-4 py-3">Fitur Unggulan<br/>untuk Jamaah</span>
-            <span className="border-l border-[#d8bd95] px-3 py-3"><Check className="mr-1 inline size-4 text-emerald-700"/>Edit Desain<br/>Langsung</span>
-            <span className="border-l border-[#d8bd95] px-3 py-3"><Download className="mr-1 inline size-4 text-emerald-700"/>Download<br/>PNG</span>
-            <span className="border-l border-[#d8bd95] px-3 py-3"><Share2 className="mr-1 inline size-4 text-emerald-700"/>Share ke<br/>WhatsApp</span>
-            <span className="border-l border-[#d8bd95] px-3 py-3"><Printer className="mr-1 inline size-4 text-emerald-700"/>Print Layout<br/>Profesional</span>
-            <span className="border-l border-[#d8bd95] px-3 py-3"><ShieldCheck className="mr-1 inline size-4 text-emerald-700"/>Data Aman<br/>& Terpercaya</span>
+            <span className="border-l border-[#d8bd95] px-3 py-3"><Check className="mr-1 inline size-4 text-gold-dark"/>Edit Desain<br/>Langsung</span>
+            <span className="border-l border-[#d8bd95] px-3 py-3"><Download className="mr-1 inline size-4 text-gold-dark"/>Download<br/>PNG</span>
+            <span className="border-l border-[#d8bd95] px-3 py-3"><Share2 className="mr-1 inline size-4 text-gold-dark"/>Share ke<br/>WhatsApp</span>
+            <span className="border-l border-[#d8bd95] px-3 py-3"><Printer className="mr-1 inline size-4 text-gold-dark"/>Print Layout<br/>Profesional</span>
+            <span className="border-l border-[#d8bd95] px-3 py-3"><ShieldCheck className="mr-1 inline size-4 text-gold-dark"/>Data Aman<br/>& Terpercaya</span>
           </div>
           <p className="font-display text-xl font-bold text-[#5a4036] sm:text-2xl">Keberangkatan 17 November 2026</p>
         </div>
@@ -169,7 +169,7 @@ function PublicLabelCenterPage() {
                 <button key={person.id} onClick={() => choose(person)} className={"flex w-full items-center gap-2 rounded-xl border-2 bg-white p-1.5 text-left shadow-sm transition " + (selectedId === person.id ? "border-[#c99b50]" : "border-[#e9dfd6] hover:border-[#d4b783]")}>
                   <span className="flex size-12 shrink-0 flex-col items-center justify-center rounded-t-[18px] rounded-b-md border border-[#d9b35e] bg-[#17110d] text-[7px] font-bold text-[#e5c47c]">Label Koper<strong className="text-xl leading-5 text-white">{person.label_number || String(index + 1).padStart(2, "0")}</strong></span>
                   <span className="min-w-0 flex-1 truncate px-1 text-xs font-bold text-[#4b2d1c]">{person.full_name}</span>
-                  {person.label_status === "Selesai" && <Check className="mr-2 size-4 shrink-0 text-emerald-700"/>}
+                  {person.label_status === "Selesai" && <Check className="mr-2 size-4 shrink-0 text-gold-dark"/>}
                 </button>
               ))}
             </div>

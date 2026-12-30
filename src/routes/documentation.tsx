@@ -49,9 +49,9 @@ const chapters = [
 function SectionTitle({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
   return (
     <div className="mb-6">
-      <p className="text-xs font-bold uppercase tracking-[.2em] text-brand-gold">{eyebrow}</p>
-      <h2 className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">{title}</h2>
-      <p className="mt-2 max-w-3xl text-sm leading-7 text-white/60">{description}</p>
+      <p className="text-xs font-bold uppercase tracking-[.2em] text-gold">{eyebrow}</p>
+      <h2 className="mt-2 font-display text-2xl font-semibold text-foreground sm:text-3xl">{title}</h2>
+      <p className="mt-2 max-w-3xl text-sm leading-7 text-foreground/60">{description}</p>
     </div>
   );
 }
@@ -59,10 +59,10 @@ function SectionTitle({ eyebrow, title, description }: { eyebrow: string; title:
 function Step({ number, title, children }: { number: string; title: string; children: React.ReactNode }) {
   return (
     <li className="relative grid grid-cols-[2.25rem_1fr] gap-3 pb-7 last:pb-0">
-      <span className="flex size-9 items-center justify-center rounded-full border border-brand-gold/40 bg-brand-gold/10 text-xs font-bold text-brand-gold-light">{number}</span>
+      <span className="flex size-9 items-center justify-center rounded-full border border-gold/40 bg-gold/10 text-xs font-bold text-gold">{number}</span>
       <div>
-        <h3 className="font-semibold text-white">{title}</h3>
-        <div className="mt-2 text-sm leading-7 text-white/65">{children}</div>
+        <h3 className="font-semibold text-foreground">{title}</h3>
+        <div className="mt-2 text-sm leading-7 text-foreground/65">{children}</div>
       </div>
     </li>
   );
@@ -70,23 +70,23 @@ function Step({ number, title, children }: { number: string; title: string; chil
 
 function DocumentationPage() {
   return (
-    <div className="dark min-h-screen bg-brand-ink text-white">
+    <div className="min-h-screen bg-background text-foreground">
       <Navbar />
       <main>
-        <section className="relative overflow-hidden border-b border-white/10 bg-[radial-gradient(ellipse_at_top_right,rgba(196,157,78,.18),transparent_48%),linear-gradient(135deg,var(--color-brand-panel),var(--color-brand-ink)_65%)] px-5 py-16 sm:py-24">
+        <section className="relative overflow-hidden border-b border-foreground/10 bg-[radial-gradient(ellipse_at_top_right,rgba(196,157,78,.18),transparent_48%),linear-gradient(135deg,var(--surface),var(--background)_65%)] px-5 py-16 sm:py-24">
           <div className="mx-auto max-w-7xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-gold/30 bg-brand-gold/10 px-3 py-1.5 text-xs font-semibold text-brand-gold-light">
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3 py-1.5 text-xs font-semibold text-gold">
               <BookOpen className="size-3.5" /> Pusat Dokumentasi
             </div>
-            <h1 className="mt-6 max-w-4xl font-display text-4xl font-semibold leading-tight text-white sm:text-6xl">
+            <h1 className="mt-6 max-w-4xl font-display text-4xl font-semibold leading-tight text-foreground sm:text-6xl">
               Dokumentasi & Panduan Teknis
             </h1>
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-white/65 sm:text-base">
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-foreground/65 sm:text-base">
               Catatan perjalanan pengembangan sistem digital Sultan Haramain Gresik. Berisi tujuan, tahapan konfigurasi, proses pengujian, dan pembelajaran agar setiap pekerjaan dapat dipahami serta diulang dengan aman.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#email" className="inline-flex items-center gap-2 rounded-full bg-brand-gold px-5 py-3 text-sm font-bold text-gold-foreground transition hover:bg-brand-gold-light">Mulai dari Email Bisnis <ChevronRight className="size-4" /></a>
-              <a href="#daftar-panduan" className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white/80 transition hover:bg-white/5">Lihat semua topik</a>
+              <a href="#daftar-panduan" className="inline-flex items-center gap-2 rounded-full border border-foreground/15 px-5 py-3 text-sm font-semibold text-foreground/80 transition hover:bg-foreground/5">Lihat semua topik</a>
             </div>
           </div>
         </section>
@@ -95,31 +95,31 @@ function DocumentationPage() {
           <div className="min-w-0 space-y-14">
             <section id="email" className="scroll-mt-28">
               <SectionTitle eyebrow="Bab 01 · Panduan tersedia" title="Setup Email Bisnis" description="Membangun alamat email dengan domain perusahaan, menerima pesan melalui layanan penerusan email, dan mengirim email menggunakan layanan SMTP." />
-              <div className="mb-6 rounded-2xl border border-emerald-400/20 bg-emerald-400/[0.06] p-4">
+              <div className="mb-6 rounded-2xl border border-gold/20 bg-gold/[0.06] p-4">
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-300" />
+                  <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-gold" />
                   <div>
-                    <p className="text-sm font-semibold text-emerald-100">Hasil yang sudah dikonfirmasi</p>
-                    <p className="mt-1 text-sm leading-6 text-white/65">Alamat info@sultanharamaingresik.com sudah dapat menerima email melalui forwarding dan digunakan untuk uji kirim dari Gmail. Pengujian lanjutan menunjukkan email uji berhasil masuk ke Inbox penerima.</p>
+                    <p className="text-sm font-semibold text-gold">Hasil yang sudah dikonfirmasi</p>
+                    <p className="mt-1 text-sm leading-6 text-foreground/65">Alamat info@sultanharamaingresik.com sudah dapat menerima email melalui forwarding dan digunakan untuk uji kirim dari Gmail. Pengujian lanjutan menunjukkan email uji berhasil masuk ke Inbox penerima.</p>
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5 sm:p-7">
-                <h3 className="text-lg font-semibold text-white">A. Gambaran arsitektur</h3>
+              <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.025] p-5 sm:p-7">
+                <h3 className="text-lg font-semibold text-foreground">A. Gambaran arsitektur</h3>
                 <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                  <div className="rounded-xl border border-white/10 bg-black/20 p-4"><Mail className="size-5 text-brand-gold" /><p className="mt-3 text-sm font-semibold">ImprovMX</p><p className="mt-1 text-xs leading-5 text-white/55">Meneruskan email masuk ke kotak Gmail tujuan.</p></div>
-                  <div className="rounded-xl border border-white/10 bg-black/20 p-4"><Server className="size-5 text-brand-gold" /><p className="mt-3 text-sm font-semibold">Brevo</p><p className="mt-1 text-xs leading-5 text-white/55">Autentikasi domain dan layanan pengiriman email SMTP.</p></div>
-                  <div className="rounded-xl border border-white/10 bg-black/20 p-4"><ShieldCheck className="size-5 text-brand-gold" /><p className="mt-3 text-sm font-semibold">DNS di Vercel</p><p className="mt-1 text-xs leading-5 text-white/55">Tempat pengelolaan record domain untuk layanan email.</p></div>
+                  <div className="rounded-xl border border-foreground/10 bg-muted/60 p-4"><Mail className="size-5 text-gold" /><p className="mt-3 text-sm font-semibold">ImprovMX</p><p className="mt-1 text-xs leading-5 text-foreground/55">Meneruskan email masuk ke kotak Gmail tujuan.</p></div>
+                  <div className="rounded-xl border border-foreground/10 bg-muted/60 p-4"><Server className="size-5 text-gold" /><p className="mt-3 text-sm font-semibold">Brevo</p><p className="mt-1 text-xs leading-5 text-foreground/55">Autentikasi domain dan layanan pengiriman email SMTP.</p></div>
+                  <div className="rounded-xl border border-foreground/10 bg-muted/60 p-4"><ShieldCheck className="size-5 text-gold" /><p className="mt-3 text-sm font-semibold">DNS di Vercel</p><p className="mt-1 text-xs leading-5 text-foreground/55">Tempat pengelolaan record domain untuk layanan email.</p></div>
                 </div>
-                <p className="mt-4 text-xs leading-6 text-white/45">Rumahweb merupakan tempat pengelolaan/registrasi domain. DNS domain saat ini dikelola melalui Vercel. Perubahan record harus dilakukan dengan hati-hati agar tidak mengganggu website.</p>
+                <p className="mt-4 text-xs leading-6 text-foreground/45">Rumahweb merupakan tempat pengelolaan/registrasi domain. DNS domain saat ini dikelola melalui Vercel. Perubahan record harus dilakukan dengan hati-hati agar tidak mengganggu website.</p>
               </div>
 
-              <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.025] p-5 sm:p-7">
-                <h3 className="text-lg font-semibold text-white">B. Tahapan konfigurasi</h3>
+              <div className="mt-6 rounded-2xl border border-foreground/10 bg-foreground/[0.025] p-5 sm:p-7">
+                <h3 className="text-lg font-semibold text-foreground">B. Tahapan konfigurasi</h3>
                 <ol className="mt-6">
-                  <Step number="01" title="Siapkan domain dan akses DNS">Pastikan domain aktif dan panel DNS yang berwenang sudah dapat diakses. Dalam konfigurasi ini, domain email menggunakan <strong className="text-white">sultanharamaingresik.com</strong> dan record DNS dikelola di Vercel.</Step>
-                  <Step number="02" title="Atur penerimaan email melalui ImprovMX">Tambahkan domain pada ImprovMX, lalu daftarkan alamat alias yang diperlukan dan alamat Gmail tujuan penerusan. Untuk tahap awal, alamat yang digunakan adalah <strong className="text-white">info@sultanharamaingresik.com</strong>.</Step>
+                  <Step number="01" title="Siapkan domain dan akses DNS">Pastikan domain aktif dan panel DNS yang berwenang sudah dapat diakses. Dalam konfigurasi ini, domain email menggunakan <strong className="text-foreground">sultanharamaingresik.com</strong> dan record DNS dikelola di Vercel.</Step>
+                  <Step number="02" title="Atur penerimaan email melalui ImprovMX">Tambahkan domain pada ImprovMX, lalu daftarkan alamat alias yang diperlukan dan alamat Gmail tujuan penerusan. Untuk tahap awal, alamat yang digunakan adalah <strong className="text-foreground">info@sultanharamaingresik.com</strong>.</Step>
                   <Step number="03" title="Pasang record MX dan SPF">Ikuti nilai MX dan SPF yang ditampilkan oleh ImprovMX pada panel DNS. Pastikan record lama yang masih diperlukan tidak terhapus. Jangan membuat record MX ganda yang bertentangan.</Step>
                   <Step number="04" title="Uji penerimaan email">Kirim email dari alamat eksternal ke alamat info. Periksa apakah pesan diteruskan ke Gmail tujuan. Pada pengujian awal pesan sempat masuk Spam; setelah pengujian dan penyesuaian, email berikutnya berhasil masuk Inbox.</Step>
                   <Step number="05" title="Autentikasi domain di Brevo">Tambahkan domain pengirim di Brevo dan pasang record autentikasi/DKIM yang diberikan Brevo ke DNS. Tunggu verifikasi hingga status domain terautentikasi. Jangan menyalin record DKIM dari domain lain.</Step>
@@ -129,18 +129,18 @@ function DocumentationPage() {
               </div>
 
               <div className="mt-6 grid gap-4 md:grid-cols-2">
-                <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
-                  <h3 className="font-semibold text-white">Record dan komponen yang terlibat</h3>
-                  <ul className="mt-3 space-y-2 text-sm leading-6 text-white/60">
+                <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.025] p-5">
+                  <h3 className="font-semibold text-foreground">Record dan komponen yang terlibat</h3>
+                  <ul className="mt-3 space-y-2 text-sm leading-6 text-foreground/60">
                     <li>• MX: mengarahkan email masuk ke ImprovMX.</li>
                     <li>• SPF: membantu mengotorisasi layanan pengirim.</li>
                     <li>• DKIM: tanda tangan autentikasi email dari Brevo.</li>
                     <li>• DMARC: kebijakan dan pelaporan autentikasi domain.</li>
                   </ul>
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
-                  <h3 className="font-semibold text-white">Checklist verifikasi</h3>
-                  <ul className="mt-3 space-y-2 text-sm leading-6 text-white/60">
+                <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.025] p-5">
+                  <h3 className="font-semibold text-foreground">Checklist verifikasi</h3>
+                  <ul className="mt-3 space-y-2 text-sm leading-6 text-foreground/60">
                     <li>• Email masuk diteruskan ke Gmail.</li>
                     <li>• Email keluar menggunakan identitas info@.</li>
                     <li>• Domain pengirim terautentikasi di Brevo.</li>
@@ -154,17 +154,17 @@ function DocumentationPage() {
                   <CircleAlert className="mt-0.5 size-5 shrink-0 text-amber-200" />
                   <div>
                     <h3 className="font-semibold text-amber-100">Catatan keamanan kredensial</h3>
-                    <p className="mt-2 text-sm leading-6 text-white/65">Jangan pernah menaruh password Gmail, SMTP key, API key, access token, recovery code, atau isi file environment pada halaman dokumentasi, source code publik, screenshot, maupun contoh konfigurasi. Simpan rahasia hanya pada pengelola kredensial resmi atau Environment Variables Vercel dengan akses terbatas. Contoh nama variabel boleh didokumentasikan, tetapi nilainya tidak boleh dipublikasikan.</p>
+                    <p className="mt-2 text-sm leading-6 text-foreground/65">Jangan pernah menaruh password Gmail, SMTP key, API key, access token, recovery code, atau isi file environment pada halaman dokumentasi, source code publik, screenshot, maupun contoh konfigurasi. Simpan rahasia hanya pada pengelola kredensial resmi atau Environment Variables Vercel dengan akses terbatas. Contoh nama variabel boleh didokumentasikan, tetapi nilainya tidak boleh dipublikasikan.</p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.025] p-5">
-                <h3 className="font-semibold text-white">Troubleshooting singkat</h3>
+              <div className="mt-6 rounded-2xl border border-foreground/10 bg-foreground/[0.025] p-5">
+                <h3 className="font-semibold text-foreground">Troubleshooting singkat</h3>
                 <div className="mt-4 space-y-4 text-sm">
-                  <div><p className="font-medium text-white">Email tidak diterima</p><p className="mt-1 leading-6 text-white/55">Periksa status MX, alamat tujuan forwarding, dan folder Spam. Lakukan pengujian dari alamat eksternal lain.</p></div>
-                  <div><p className="font-medium text-white">Email keluar gagal dikirim</p><p className="mt-1 leading-6 text-white/55">Periksa ulang status autentikasi domain, konfigurasi SMTP pada pengirim, serta apakah kredensial masih aktif. Jangan membagikan kredensial saat meminta bantuan.</p></div>
-                  <div><p className="font-medium text-white">Email masuk Spam</p><p className="mt-1 leading-6 text-white/55">Periksa SPF, DKIM, dan DMARC. Uji kembali setelah perubahan DNS terpropagasi dan hindari mengirim pesan massal sebelum reputasi pengiriman terbentuk.</p></div>
+                  <div><p className="font-medium text-foreground">Email tidak diterima</p><p className="mt-1 leading-6 text-foreground/55">Periksa status MX, alamat tujuan forwarding, dan folder Spam. Lakukan pengujian dari alamat eksternal lain.</p></div>
+                  <div><p className="font-medium text-foreground">Email keluar gagal dikirim</p><p className="mt-1 leading-6 text-foreground/55">Periksa ulang status autentikasi domain, konfigurasi SMTP pada pengirim, serta apakah kredensial masih aktif. Jangan membagikan kredensial saat meminta bantuan.</p></div>
+                  <div><p className="font-medium text-foreground">Email masuk Spam</p><p className="mt-1 leading-6 text-foreground/55">Periksa SPF, DKIM, dan DMARC. Uji kembali setelah perubahan DNS terpropagasi dan hindari mengirim pesan massal sebelum reputasi pengiriman terbentuk.</p></div>
                 </div>
               </div>
             </section>
@@ -176,16 +176,16 @@ function DocumentationPage() {
                   const Icon = chapter.icon;
                   const available = chapter.id === "email";
                   return (
-                    <a key={chapter.id} href={available ? "#email" : "#daftar-panduan"} className="group rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition hover:border-brand-gold/35 hover:bg-white/[0.045]">
+                    <a key={chapter.id} href={available ? "#email" : "#daftar-panduan"} className="group rounded-2xl border border-foreground/10 bg-foreground/[0.025] p-5 transition hover:border-gold/35 hover:bg-foreground/[0.045]">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold tracking-[.18em] text-brand-gold">{chapter.number}</span>
-                        <Icon className="size-5 text-white/45 transition group-hover:text-brand-gold" />
+                        <span className="text-xs font-bold tracking-[.18em] text-gold">{chapter.number}</span>
+                        <Icon className="size-5 text-foreground/45 transition group-hover:text-gold" />
                       </div>
-                      <h3 className="mt-4 font-semibold text-white">{chapter.title}</h3>
-                      <p className="mt-2 min-h-10 text-xs leading-5 text-white/55">{chapter.detail}</p>
-                      <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
-                        <span className={available ? "text-xs font-medium text-emerald-300" : "text-xs text-white/35"}>{chapter.status}</span>
-                        <ChevronRight className="size-4 text-white/35 transition group-hover:translate-x-1 group-hover:text-brand-gold" />
+                      <h3 className="mt-4 font-semibold text-foreground">{chapter.title}</h3>
+                      <p className="mt-2 min-h-10 text-xs leading-5 text-foreground/55">{chapter.detail}</p>
+                      <div className="mt-4 flex items-center justify-between border-t border-foreground/10 pt-3">
+                        <span className={available ? "text-xs font-medium text-gold" : "text-xs text-foreground/35"}>{chapter.status}</span>
+                        <ChevronRight className="size-4 text-foreground/35 transition group-hover:translate-x-1 group-hover:text-gold" />
                       </div>
                     </a>
                   );
@@ -204,9 +204,9 @@ function DocumentationPage() {
                   ["Pengujian", "Cara memverifikasi hasil dan status akhirnya."],
                   ["Pemecahan masalah", "Gejala, penyebab, solusi, dan catatan pencegahan."],
                 ].map(([title, description]) => (
-                  <div key={title} className="rounded-xl border border-white/10 bg-white/[0.025] p-4">
-                    <p className="text-sm font-semibold text-white">{title}</p>
-                    <p className="mt-1 text-xs leading-5 text-white/55">{description}</p>
+                  <div key={title} className="rounded-xl border border-foreground/10 bg-foreground/[0.025] p-4">
+                    <p className="text-sm font-semibold text-foreground">{title}</p>
+                    <p className="mt-1 text-xs leading-5 text-foreground/55">{description}</p>
                   </div>
                 ))}
               </div>
@@ -214,20 +214,20 @@ function DocumentationPage() {
           </div>
 
           <aside className="h-fit space-y-5 lg:sticky lg:top-28">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-5">
-              <p className="text-xs font-bold uppercase tracking-[.18em] text-brand-gold">Navigasi halaman</p>
+            <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.035] p-5">
+              <p className="text-xs font-bold uppercase tracking-[.18em] text-gold">Navigasi halaman</p>
               <nav className="mt-4 space-y-1 text-sm">
-                <a href="#email" className="block rounded-lg px-3 py-2 text-white/70 transition hover:bg-white/5 hover:text-white">01 · Email Bisnis</a>
-                <a href="#daftar-panduan" className="block rounded-lg px-3 py-2 text-white/70 transition hover:bg-white/5 hover:text-white">Daftar Panduan</a>
-                <a href="#standar" className="block rounded-lg px-3 py-2 text-white/70 transition hover:bg-white/5 hover:text-white">Prinsip Dokumentasi</a>
+                <a href="#email" className="block rounded-lg px-3 py-2 text-foreground/70 transition hover:bg-foreground/5 hover:text-foreground">01 · Email Bisnis</a>
+                <a href="#daftar-panduan" className="block rounded-lg px-3 py-2 text-foreground/70 transition hover:bg-foreground/5 hover:text-foreground">Daftar Panduan</a>
+                <a href="#standar" className="block rounded-lg px-3 py-2 text-foreground/70 transition hover:bg-foreground/5 hover:text-foreground">Prinsip Dokumentasi</a>
               </nav>
             </div>
-            <div className="rounded-2xl border border-brand-gold/20 bg-brand-gold/[0.06] p-5">
-              <ShieldCheck className="size-6 text-brand-gold" />
-              <h3 className="mt-3 font-semibold text-white">Aman untuk publik</h3>
-              <p className="mt-2 text-xs leading-6 text-white/55">Dokumentasi ini tidak memuat password, token, private key, SMTP credential, atau isi file environment.</p>
+            <div className="rounded-2xl border border-gold/20 bg-gold/[0.06] p-5">
+              <ShieldCheck className="size-6 text-gold" />
+              <h3 className="mt-3 font-semibold text-foreground">Aman untuk publik</h3>
+              <p className="mt-2 text-xs leading-6 text-foreground/55">Dokumentasi ini tidak memuat password, token, private key, SMTP credential, atau isi file environment.</p>
             </div>
-            <Link to="/" className="inline-flex items-center gap-2 text-xs text-white/45 transition hover:text-brand-gold">Kembali ke website <ArrowUpRight className="size-3.5" /></Link>
+            <Link to="/" className="inline-flex items-center gap-2 text-xs text-foreground/45 transition hover:text-gold">Kembali ke website <ArrowUpRight className="size-3.5" /></Link>
           </aside>
         </div>
       </main>

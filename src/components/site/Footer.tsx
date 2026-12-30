@@ -20,10 +20,10 @@ export function Footer({ content }: { content: SiteContentMap }) {
   const address = content["contact_address"] ?? SITE.address;
 
   return (
-    <footer id="kontak" className="relative border-t border-white/[0.08] bg-brand-ink pt-16 pb-12 overflow-hidden">
+    <footer id="kontak" className="relative border-t border-foreground/[0.08] bg-background pt-16 pb-12 overflow-hidden">
       {/* Background ambient lighting */}
       <div
-        className="absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-brand-gold/5 blur-[140px] pointer-events-none"
+        className="absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-gold/5 blur-[140px] pointer-events-none"
         aria-hidden="true"
       />
 
@@ -32,7 +32,7 @@ export function Footer({ content }: { content: SiteContentMap }) {
           {/* Col 1: Brand & Credentials (4 cols) */}
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3">
-              <div className="flex size-12 items-center justify-center rounded-2xl border border-white/15 bg-white/5 shadow-inner">
+              <div className="flex size-12 items-center justify-center rounded-2xl border border-foreground/15 bg-foreground/5 shadow-inner">
                 <img
                   src="/sultan-haramain-logo.png"
                   alt="Logo Sultan Haramain Gresik"
@@ -62,7 +62,7 @@ export function Footer({ content }: { content: SiteContentMap }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram Sultan Haramain"
-                className="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-brand-gold hover:border-brand-gold/40 hover:bg-white/10 transition-all"
+                className="flex size-9 items-center justify-center rounded-xl border border-foreground/10 bg-foreground/5 text-muted-foreground hover:text-gold hover:border-gold/40 hover:bg-foreground/10 transition-all"
               >
                 <Instagram className="size-4" />
               </a>
@@ -71,7 +71,7 @@ export function Footer({ content }: { content: SiteContentMap }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook Sultan Haramain"
-                className="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-brand-gold hover:border-brand-gold/40 hover:bg-white/10 transition-all"
+                className="flex size-9 items-center justify-center rounded-xl border border-foreground/10 bg-foreground/5 text-muted-foreground hover:text-gold hover:border-gold/40 hover:bg-foreground/10 transition-all"
               >
                 <Facebook className="size-4" />
               </a>
@@ -80,7 +80,7 @@ export function Footer({ content }: { content: SiteContentMap }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="TikTok Sultan Haramain"
-                className="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-brand-gold hover:border-brand-gold/40 hover:bg-white/10 transition-all"
+                className="flex size-9 items-center justify-center rounded-xl border border-foreground/10 bg-foreground/5 text-muted-foreground hover:text-gold hover:border-gold/40 hover:bg-foreground/10 transition-all"
               >
                 <Music2 className="size-4" />
               </a>
@@ -89,19 +89,19 @@ export function Footer({ content }: { content: SiteContentMap }) {
 
           {/* Col 2: Contact Info & Quick Navigation (4 cols) */}
           <div className="lg:col-span-4">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
               Kontak & Alamat Kantor
             </h3>
 
             <ul className="mt-4 space-y-3 text-xs sm:text-sm text-muted-foreground">
               <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-brand-gold" />
+                <MapPin className="mt-0.5 size-4 shrink-0 text-gold" />
                 <span className="leading-snug">{address}</span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="size-4 shrink-0 text-brand-gold" />
+                <Phone className="size-4 shrink-0 text-gold" />
                 <a
-                  className="hover:text-brand-gold transition-colors"
+                  className="hover:text-gold transition-colors"
                   href={`tel:+${SITE.phoneIntl}`}
                 >
                   {phone} (Hotline Resmi)
@@ -109,9 +109,9 @@ export function Footer({ content }: { content: SiteContentMap }) {
               </li>
               {content["contact_email"] ? (
                 <li className="flex items-center gap-3">
-                  <Mail className="size-4 shrink-0 text-brand-gold" />
+                  <Mail className="size-4 shrink-0 text-gold" />
                   <a
-                    className="hover:text-brand-gold transition-colors"
+                    className="hover:text-gold transition-colors"
                     href={`mailto:${content["contact_email"]}`}
                   >
                     {content["contact_email"]}
@@ -120,7 +120,7 @@ export function Footer({ content }: { content: SiteContentMap }) {
               ) : null}
               {content["contact_hours"] ? (
                 <li className="flex items-center gap-3">
-                  <Clock className="size-4 shrink-0 text-brand-gold" />
+                  <Clock className="size-4 shrink-0 text-gold" />
                   <span>{content["contact_hours"]}</span>
                 </li>
               ) : null}
@@ -144,14 +144,14 @@ export function Footer({ content }: { content: SiteContentMap }) {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="hover:text-brand-gold transition-colors"
+                  className="hover:text-gold transition-colors"
                 >
                   {link.label}
                 </a>
               ))}
               <Link
                 to="/documentation"
-                className="hover:text-brand-gold transition-colors"
+                className="hover:text-gold transition-colors"
               >
                 Documentation
               </Link>
@@ -160,10 +160,10 @@ export function Footer({ content }: { content: SiteContentMap }) {
 
           {/* Col 3: Interactive Location Map (4 cols) */}
           <div className="lg:col-span-4">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
               Peta Lokasi Kantor Cabang
             </h3>
-            <div className="mt-4 overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-xl">
+            <div className="mt-4 overflow-hidden rounded-2xl border border-foreground/10 bg-muted/60 shadow-xl">
               <iframe
                 title="Peta lokasi kantor Sultan Haramain Gresik"
                 src={SITE.mapsEmbed}
@@ -209,18 +209,18 @@ export function Footer({ content }: { content: SiteContentMap }) {
 
         {/* Bottom Legal Copyright Strip Matching Template */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 text-xs text-muted-foreground">
-          <p className="text-white/80">
+          <p className="text-foreground/80">
             &copy; {new Date().getFullYear()} Sultan Haramain Cabang Gresik. All rights reserved.
           </p>
 
           {/* Social Icons Stack */}
-          <div className="flex items-center gap-3 text-white/70">
+          <div className="flex items-center gap-3 text-foreground/70">
             <a
               href="https://youtube.com"
               target="_blank"
               rel="noreferrer"
               aria-label="YouTube Sultan Haramain"
-              className="flex size-7 items-center justify-center rounded-full bg-white/5 hover:text-brand-gold hover:bg-white/10 transition-colors"
+              className="flex size-7 items-center justify-center rounded-full bg-foreground/5 hover:text-gold hover:bg-foreground/10 transition-colors"
             >
               <span className="text-[11px] font-bold">YT</span>
             </a>
@@ -229,7 +229,7 @@ export function Footer({ content }: { content: SiteContentMap }) {
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram Sultan Haramain"
-              className="flex size-7 items-center justify-center rounded-full bg-white/5 hover:text-brand-gold hover:bg-white/10 transition-colors"
+              className="flex size-7 items-center justify-center rounded-full bg-foreground/5 hover:text-gold hover:bg-foreground/10 transition-colors"
             >
               <Instagram className="size-3.5" />
             </a>
@@ -238,7 +238,7 @@ export function Footer({ content }: { content: SiteContentMap }) {
               target="_blank"
               rel="noreferrer"
               aria-label="Facebook Sultan Haramain"
-              className="flex size-7 items-center justify-center rounded-full bg-white/5 hover:text-brand-gold hover:bg-white/10 transition-colors"
+              className="flex size-7 items-center justify-center rounded-full bg-foreground/5 hover:text-gold hover:bg-foreground/10 transition-colors"
             >
               <Facebook className="size-3.5" />
             </a>
@@ -247,14 +247,14 @@ export function Footer({ content }: { content: SiteContentMap }) {
               target="_blank"
               rel="noreferrer"
               aria-label="WhatsApp Sultan Haramain"
-              className="flex size-7 items-center justify-center rounded-full bg-white/5 hover:text-[#25D366] hover:bg-white/10 transition-colors"
+              className="flex size-7 items-center justify-center rounded-full bg-foreground/5 hover:text-[#25D366] hover:bg-foreground/10 transition-colors"
             >
               <MessageCircle className="size-3.5" />
             </a>
           </div>
 
           {/* Slogan */}
-          <div className="font-display italic text-brand-gold text-sm tracking-wide">
+          <div className="font-display italic text-gold text-sm tracking-wide">
             Ibadah Suci, Layanan Terbaik
           </div>
         </div>

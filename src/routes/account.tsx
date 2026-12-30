@@ -1,3 +1,4 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, BriefcaseBusiness, CalendarDays, FileText, LogOut, ShieldCheck, UserRound } from "lucide-react";
@@ -27,6 +28,23 @@ export const Route = createFileRoute("/account")({
   component: AccountPage,
 });
 
+// The profiles table comes from the repository migration and is not in the generated types.
+type ProfilesDatabase = {
+  public: {
+    Tables: {
+      profiles: {
+        Row: { user_id: string; full_name: string | null };
+        Insert: { user_id: string; full_name?: string | null };
+        Update: { full_name?: string | null };
+        Relationships: [];
+      };
+    };
+    Views: Record<string, never>;
+    Functions: Record<string, never>;
+  };
+};
+const profilesDb = supabase as unknown as SupabaseClient<ProfilesDatabase>;
+
 function AccountPage() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
@@ -45,14 +63,15 @@ function AccountPage() {
       }
       setEmail(user.email ?? "");
       const [profileResult, roleResult] = await Promise.all([
-        supabase.from("profiles").select("full_name").eq("user_id", user.id).maybeSingle(),
+        profilesDb.from("profiles").select("full_name").eq("user_id", user.id).maybeSingle(),
         supabase.from("user_roles").select("role").eq("user_id", user.id),
       ]);
       if (!active) return;
       if (profileResult.error || roleResult.error) {
         toast.error("Informasi akun belum dapat dimuat.");
       } else {
-        setFullName(profileResult.data?.full_name || user.user_metadata?.full_name || "");
+        const metaName: unknown = user.user_metadata?.["full_name"];
+        setFullName(profileResult.data?.full_name || (typeof metaName === "string" ? metaName : ""));
         const assigned = (roleResult.data ?? []).map((item) => item.role as Role);
         setRoles(assigned.length ? assigned : ["calon_jamaah"]);
       }
@@ -75,26 +94,26 @@ function AccountPage() {
   const isMitra = roles.includes("mitra");
 
   return (
-    <main className="dark sh-home min-h-screen bg-background px-4 py-8 text-foreground sm:px-6">
+    <main className="sh-home min-h-screen bg-background px-4 py-8 text-foreground sm:px-6">
       <div className="mx-auto max-w-5xl">
         <div className="mb-8 flex items-center justify-between gap-4">
           <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"><ArrowLeft className="size-4" /> Kembali ke Beranda</Link>
           <Button variant="outline" size="sm" onClick={() => void signOut()} disabled={signingOut}><LogOut className="mr-2 size-4" />{signingOut ? "Keluar..." : "Keluar"}</Button>
         </div>
         <section className="mb-8">
-          <p className="text-xs font-bold uppercase tracking-[.2em] text-brand-gold">Sultan Haramain Gresik</p>
+          <p className="text-xs font-bold uppercase tracking-[.2em] text-gold">Sultan Haramain Gresik</p>
           <h1 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">Dashboard Akun</h1>
           <p className="mt-2 text-sm text-muted-foreground">Selamat datang kembali. Kelola informasi dan layanan perjalanan Anda dari sini.</p>
         </section>
 
-        <Card className="mb-6 border-brand-gold/30 bg-gradient-surface">
+        <Card className="mb-6 border-gold/30 bg-gradient-surface">
           <CardContent className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center">
-            <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-brand-gold/15 text-brand-gold"><UserRound className="size-7" /></div>
+            <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gold/15 text-gold"><UserRound className="size-7" /></div>
             <div className="min-w-0 flex-1">
               <p className="text-lg font-semibold">{loading ? "Memuat akun..." : fullName || "Pengguna Sultan Haramain"}</p>
               <p className="truncate text-sm text-muted-foreground">{email}</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                {loading ? <span className="text-xs text-muted-foreground">Memuat level akses...</span> : roles.map((role) => <span key={role} className="rounded-full border border-brand-gold/40 bg-brand-gold/10 px-3 py-1 text-xs font-semibold text-brand-gold">{roleNames[role] ?? role}</span>)}
+                {loading ? <span className="text-xs text-muted-foreground">Memuat level akses...</span> : roles.map((role) => <span key={role} className="rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-semibold text-gold">{roleNames[role] ?? role}</span>)}
               </div>
             </div>
             {isAdmin ? <Button asChild variant="gold"><Link to="/admin">Buka Panel Admin</Link></Button> : null}
@@ -103,16 +122,16 @@ function AccountPage() {
 
         <div className="grid gap-4 md:grid-cols-2">
           <Card className="border-border/70 bg-card/80">
-            <CardHeader><div className="mb-2 flex size-10 items-center justify-center rounded-xl bg-brand-gold/10 text-brand-gold"><FileText className="size-5" /></div><CardTitle>Profil & Pendaftaran</CardTitle><CardDescription>Lengkapi data agar tim kami dapat membantu proses perjalanan ibadah Anda.</CardDescription></CardHeader>
+            <CardHeader><div className="mb-2 flex size-10 items-center justify-center rounded-xl bg-gold/10 text-gold"><FileText className="size-5" /></div><CardTitle>Profil & Pendaftaran</CardTitle><CardDescription>Lengkapi data agar tim kami dapat membantu proses perjalanan ibadah Anda.</CardDescription></CardHeader>
             <CardContent><p className="text-sm text-muted-foreground">Status awal akun adalah Calon Jamaah. Tim admin akan memverifikasi data dan proses pendaftaran.</p></CardContent>
           </Card>
           <Card className="border-border/70 bg-card/80">
-            <CardHeader><div className="mb-2 flex size-10 items-center justify-center rounded-xl bg-brand-gold/10 text-brand-gold"><CalendarDays className="size-5" /></div><CardTitle>Jadwal & Paket Umrah</CardTitle><CardDescription>Lihat pilihan paket dan informasi keberangkatan.</CardDescription></CardHeader>
+            <CardHeader><div className="mb-2 flex size-10 items-center justify-center rounded-xl bg-gold/10 text-gold"><CalendarDays className="size-5" /></div><CardTitle>Jadwal & Paket Umrah</CardTitle><CardDescription>Lihat pilihan paket dan informasi keberangkatan.</CardDescription></CardHeader>
             <CardContent><Button asChild variant="outline"><Link to="/">Lihat paket umrah</Link></Button></CardContent>
           </Card>
-          {isJamaah ? <Card className="border-border/70 bg-card/80"><CardHeader><div className="mb-2 flex size-10 items-center justify-center rounded-xl bg-brand-gold/10 text-brand-gold"><ShieldCheck className="size-5" /></div><CardTitle>Layanan Jamaah</CardTitle><CardDescription>Informasi keberangkatan dan layanan jamaah terverifikasi.</CardDescription></CardHeader><CardContent><p className="text-sm text-muted-foreground">Akun Anda telah memiliki akses Jamaah. Informasi detail akan ditampilkan sesuai data yang ditautkan oleh admin.</p></CardContent></Card> : null}
-          {isMitra ? <Card className="border-border/70 bg-card/80"><CardHeader><div className="mb-2 flex size-10 items-center justify-center rounded-xl bg-brand-gold/10 text-brand-gold"><BriefcaseBusiness className="size-5" /></div><CardTitle>Dashboard Mitra</CardTitle><CardDescription>Pantau jaringan, prospek, dan komisi kemitraan.</CardDescription></CardHeader><CardContent><p className="text-sm text-muted-foreground">Akses mitra aktif. Ringkasan jaringan dan komisi akan mengikuti data kemitraan Anda.</p></CardContent></Card> : null}
-          {!isMitra && !isAdmin ? <Card className="border-border/70 bg-card/80"><CardHeader><div className="mb-2 flex size-10 items-center justify-center rounded-xl bg-brand-gold/10 text-brand-gold"><BriefcaseBusiness className="size-5" /></div><CardTitle>Menjadi Mitra</CardTitle><CardDescription>Ingin membantu lebih banyak keluarga berangkat umrah?</CardDescription></CardHeader><CardContent><p className="text-sm text-muted-foreground">Ajukan kemitraan kepada tim Sultan Haramain. Status Mitra akan aktif setelah permohonan ditinjau dan disetujui admin.</p></CardContent></Card> : null}
+          {isJamaah ? <Card className="border-border/70 bg-card/80"><CardHeader><div className="mb-2 flex size-10 items-center justify-center rounded-xl bg-gold/10 text-gold"><ShieldCheck className="size-5" /></div><CardTitle>Layanan Jamaah</CardTitle><CardDescription>Informasi keberangkatan dan layanan jamaah terverifikasi.</CardDescription></CardHeader><CardContent><p className="text-sm text-muted-foreground">Akun Anda telah memiliki akses Jamaah. Informasi detail akan ditampilkan sesuai data yang ditautkan oleh admin.</p></CardContent></Card> : null}
+          {isMitra ? <Card className="border-border/70 bg-card/80"><CardHeader><div className="mb-2 flex size-10 items-center justify-center rounded-xl bg-gold/10 text-gold"><BriefcaseBusiness className="size-5" /></div><CardTitle>Dashboard Mitra</CardTitle><CardDescription>Pantau jaringan, prospek, dan komisi kemitraan.</CardDescription></CardHeader><CardContent><p className="text-sm text-muted-foreground">Akses mitra aktif. Ringkasan jaringan dan komisi akan mengikuti data kemitraan Anda.</p></CardContent></Card> : null}
+          {!isMitra && !isAdmin ? <Card className="border-border/70 bg-card/80"><CardHeader><div className="mb-2 flex size-10 items-center justify-center rounded-xl bg-gold/10 text-gold"><BriefcaseBusiness className="size-5" /></div><CardTitle>Menjadi Mitra</CardTitle><CardDescription>Ingin membantu lebih banyak keluarga berangkat umrah?</CardDescription></CardHeader><CardContent><p className="text-sm text-muted-foreground">Ajukan kemitraan kepada tim Sultan Haramain. Status Mitra akan aktif setelah permohonan ditinjau dan disetujui admin.</p></CardContent></Card> : null}
         </div>
         <p className="mt-8 text-center text-xs text-muted-foreground">Akses layanan ditentukan oleh level akun yang tercatat dan diverifikasi di sistem.</p>
       </div>

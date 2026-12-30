@@ -56,15 +56,15 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
       {/* ======================================================== */}
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
         {/* Metric 1: Total Jamaah */}
-        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-brand-panel/80 p-5 shadow-xl backdrop-blur-xl transition-all duration-300 hover:border-brand-gold/30">
+        <div className="relative overflow-hidden rounded-2xl border border-foreground/10 bg-card/80 p-5 shadow-xl backdrop-blur-xl transition-all duration-300 hover:border-gold/30">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex size-11 items-center justify-center rounded-xl bg-brand-gold/15 text-brand-gold">
+              <div className="flex size-11 items-center justify-center rounded-xl bg-gold/15 text-gold">
                 <Users className="size-5" />
               </div>
               <div>
                 <span className="text-xs text-muted-foreground font-medium">Total Jamaah</span>
-                <div className="font-display text-2xl font-extrabold text-white tracking-tight sm:text-3xl">
+                <div className="font-display text-2xl font-extrabold text-foreground tracking-tight sm:text-3xl">
                   2.847+
                 </div>
               </div>
@@ -91,7 +91,7 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
         </div>
 
         {/* Metric 2: Paket Tersedia */}
-        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-brand-panel/80 p-5 shadow-xl backdrop-blur-xl transition-all duration-300 hover:border-brand-gold/30">
+        <div className="relative overflow-hidden rounded-2xl border border-foreground/10 bg-card/80 p-5 shadow-xl backdrop-blur-xl transition-all duration-300 hover:border-gold/30">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="flex size-11 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400">
@@ -99,7 +99,7 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
               </div>
               <div>
                 <span className="text-xs text-muted-foreground font-medium">Paket Tersedia</span>
-                <div className="font-display text-2xl font-extrabold text-white tracking-tight sm:text-3xl">
+                <div className="font-display text-2xl font-extrabold text-foreground tracking-tight sm:text-3xl">
                   {packages.length || 6}
                 </div>
               </div>
@@ -125,7 +125,7 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
         </div>
 
         {/* Metric 3: Rating Layanan */}
-        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-brand-panel/80 p-5 shadow-xl backdrop-blur-xl transition-all duration-300 hover:border-brand-gold/30">
+        <div className="relative overflow-hidden rounded-2xl border border-foreground/10 bg-card/80 p-5 shadow-xl backdrop-blur-xl transition-all duration-300 hover:border-gold/30">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="flex size-11 items-center justify-center rounded-xl bg-purple-500/15 text-purple-400">
@@ -133,7 +133,7 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
               </div>
               <div>
                 <span className="text-xs text-muted-foreground font-medium">Rating Layanan</span>
-                <div className="font-display text-2xl font-extrabold text-white tracking-tight sm:text-3xl">
+                <div className="font-display text-2xl font-extrabold text-foreground tracking-tight sm:text-3xl">
                   4.9<span className="text-base text-muted-foreground font-normal">/5</span>
                 </div>
               </div>
@@ -153,7 +153,7 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
               </svg>
             </div>
           </div>
-          <div className="mt-2 flex items-center gap-1 text-brand-gold">
+          <div className="mt-2 flex items-center gap-1 text-gold">
             {Array.from({ length: 5 }).map((_, i) => (
               <Star key={i} className="size-3 fill-current" />
             ))}
@@ -164,7 +164,7 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
         </div>
 
         {/* Metric 4: Layanan Support */}
-        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-brand-panel/80 p-5 shadow-xl backdrop-blur-xl transition-all duration-300 hover:border-brand-gold/30">
+        <div className="relative overflow-hidden rounded-2xl border border-foreground/10 bg-card/80 p-5 shadow-xl backdrop-blur-xl transition-all duration-300 hover:border-gold/30">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="flex size-11 items-center justify-center rounded-xl bg-[#25D366]/15 text-[#25D366]">
@@ -172,27 +172,27 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
               </div>
               <div>
                 <span className="text-xs text-muted-foreground font-medium">Layanan Support</span>
-                <div className="font-display text-2xl font-extrabold text-white tracking-tight sm:text-3xl">
+                <div className="font-display text-2xl font-extrabold text-foreground tracking-tight sm:text-3xl">
                   24/7
                 </div>
               </div>
             </div>
 
-            {/* Sparkline Curve: Green */}
+            {/* Sparkline curve */}
             <div className="w-20 h-10">
               <svg viewBox="0 0 100 45" className="w-full h-full">
                 <path
                   d="M0,28 Q30,35 60,18 T100,12"
                   fill="none"
-                  stroke="#4ade80"
+                  stroke="#c9a44c"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                 />
-                <circle cx="100" cy="12" r="3" fill="#4ade80" />
+                <circle cx="100" cy="12" r="3" fill="#c9a44c" />
               </svg>
             </div>
           </div>
-          <div className="mt-2 text-[11px] text-[#25D366] font-medium">
+          <div className="mt-2 text-[11px] text-gold font-medium">
             Siap Melayani Jamaah &bull; Hotline Gresik
           </div>
         </div>
@@ -208,28 +208,28 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
         {/* ---------------------------------------------------- */}
         {/* CARD 1: PAKET UNGGULAN (approx 4.5 cols on desktop)  */}
         {/* ---------------------------------------------------- */}
-        <div className="flex flex-col justify-between rounded-3xl border border-white/10 bg-brand-panel/90 p-5 sm:p-6 shadow-2xl backdrop-blur-2xl transition-all hover:border-brand-gold/30 lg:col-span-5">
+        <div className="flex flex-col justify-between rounded-3xl border border-foreground/10 bg-card/90 p-5 sm:p-6 shadow-2xl backdrop-blur-2xl transition-all hover:border-gold/30 lg:col-span-5">
           <div>
             {/* Header */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="flex size-6 items-center justify-center rounded-lg bg-brand-gold/20 text-brand-gold">
+                <div className="flex size-6 items-center justify-center rounded-lg bg-gold/20 text-gold">
                   <Sparkles className="size-3.5" />
                 </div>
-                <h3 className="font-display text-base font-bold text-white tracking-wide">
+                <h3 className="font-display text-base font-bold text-foreground tracking-wide">
                   Paket Unggulan
                 </h3>
               </div>
               <a
                 href="#paket"
-                className="flex items-center gap-1 text-xs font-semibold text-brand-gold hover:underline"
+                className="flex items-center gap-1 text-xs font-semibold text-gold hover:underline"
               >
                 Lihat Semua &rarr;
               </a>
             </div>
 
             {/* Photo Card with Kaaba Image */}
-            <div className="relative mt-4 h-48 w-full overflow-hidden rounded-2xl border border-white/10 bg-black">
+            <div className="relative mt-4 h-48 w-full overflow-hidden rounded-2xl border border-foreground/10 bg-black">
               <img
                 src="/src/assets/images/kaaba_thawaf_golden_1793437246304.jpg"
                 alt={currentPkg.title}
@@ -240,7 +240,7 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
                 <span className="rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-semibold text-white border border-white/15 backdrop-blur-md">
                   Hotel Bintang 4
                 </span>
-                <span className="rounded-full bg-brand-gold/20 px-2.5 py-1 text-[10px] font-semibold text-brand-gold border border-brand-gold/30 backdrop-blur-md">
+                <span className="rounded-full bg-gold/20 px-2.5 py-1 text-[10px] font-semibold text-gold border border-gold/30 backdrop-blur-md">
                   Pasti Berangkat
                 </span>
               </div>
@@ -255,7 +255,7 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
                   onClick={() => setActivePackageIdx(idx)}
                   aria-label={`Lihat paket slide ${idx + 1}`}
                   className={`h-1.5 rounded-full transition-all ${
-                    activePackageIdx === idx ? "w-6 bg-brand-gold" : "w-1.5 bg-white/20 hover:bg-white/40"
+                    activePackageIdx === idx ? "w-6 bg-brand-gold" : "w-1.5 bg-foreground/20 hover:bg-foreground/40"
                   }`}
                 />
               ))}
@@ -263,22 +263,22 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
 
             {/* Package Details */}
             <div className="mt-3">
-              <h4 className="font-display text-lg font-bold text-white tracking-wide truncate">
+              <h4 className="font-display text-lg font-bold text-foreground tracking-wide truncate">
                 {currentPkg.title}
               </h4>
 
               {/* Badges / Specs */}
               <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1">
-                  <Clock className="size-3.5 text-brand-gold" />
+                  <Clock className="size-3.5 text-gold" />
                   <span>{currentPkg.duration_days || 12} Hari</span>
                 </span>
                 <span className="flex items-center gap-1">
-                  <MapPin className="size-3.5 text-brand-gold" />
+                  <MapPin className="size-3.5 text-gold" />
                   <span>Madinah: {currentPkg.hotel_madinah || "Taiba Hills"}</span>
                 </span>
                 <span className="flex items-center gap-1">
-                  <MapPin className="size-3.5 text-brand-gold" />
+                  <MapPin className="size-3.5 text-gold" />
                   <span>Makkah: {currentPkg.hotel_makkah || "Badr Al Massa"}</span>
                 </span>
               </div>
@@ -286,12 +286,12 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
           </div>
 
           {/* Pricing & Daftar Sekarang Button */}
-          <div className="mt-5 flex items-center justify-between pt-4 border-t border-white/10">
+          <div className="mt-5 flex items-center justify-between pt-4 border-t border-foreground/10">
             <div>
               <span className="text-[10px] uppercase tracking-wider text-muted-foreground block">
                 Biaya Paket Mulai
               </span>
-              <span className="font-display text-xl font-extrabold text-brand-gold">
+              <span className="font-display text-xl font-extrabold text-gold">
                 {currentPkg.price_label}
               </span>
             </div>
@@ -311,22 +311,22 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
         {/* ---------------------------------------------------- */}
         {/* CARD 2: LOKASI & INFORMASI (approx 3.8 cols)         */}
         {/* ---------------------------------------------------- */}
-        <div className="flex flex-col justify-between rounded-3xl border border-white/10 bg-brand-panel/90 p-5 sm:p-6 shadow-2xl backdrop-blur-2xl transition-all hover:border-brand-gold/30 lg:col-span-4">
+        <div className="flex flex-col justify-between rounded-3xl border border-foreground/10 bg-card/90 p-5 sm:p-6 shadow-2xl backdrop-blur-2xl transition-all hover:border-gold/30 lg:col-span-4">
           <div>
             {/* Header */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="flex size-6 items-center justify-center rounded-lg bg-brand-gold/20 text-brand-gold">
+                <div className="flex size-6 items-center justify-center rounded-lg bg-gold/20 text-gold">
                   <MapPin className="size-3.5" />
                 </div>
-                <h3 className="font-display text-base font-bold text-white tracking-wide">
+                <h3 className="font-display text-base font-bold text-foreground tracking-wide">
                   Lokasi &amp; Informasi
                 </h3>
               </div>
             </div>
 
             {/* Stylized Regional / World Map Graphic */}
-            <div className="relative mt-4 h-48 w-full overflow-hidden rounded-2xl border border-white/10 bg-brand-ink flex items-center justify-center">
+            <div className="relative mt-4 h-48 w-full overflow-hidden rounded-2xl border border-foreground/10 bg-background flex items-center justify-center">
               {/* Map SVG silhouette with glowing pin */}
               <svg
                 viewBox="0 0 320 180"
@@ -387,7 +387,7 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
 
             {/* Destination Info */}
             <div className="mt-4">
-              <h4 className="font-display text-base font-bold text-white tracking-wide">
+              <h4 className="font-display text-base font-bold text-foreground tracking-wide">
                 Makkah, Arab Saudi
               </h4>
               <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
@@ -397,11 +397,11 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
           </div>
 
           {/* Button: Lihat Detail */}
-          <div className="mt-5 pt-4 border-t border-white/10">
+          <div className="mt-5 pt-4 border-t border-foreground/10">
             <button
               type="button"
               onClick={() => setLocationModalOpen(true)}
-              className="w-full flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 py-2.5 text-xs font-semibold text-white hover:bg-white/10 hover:border-white/35 transition-all active:scale-95"
+              className="w-full flex items-center justify-center gap-2 rounded-full border border-foreground/20 bg-foreground/5 py-2.5 text-xs font-semibold text-foreground hover:bg-foreground/10 hover:border-foreground/35 transition-all active:scale-95"
             >
               <span>Lihat Detail</span>
               <span>&rarr;</span>
@@ -412,21 +412,21 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
         {/* ---------------------------------------------------- */}
         {/* CARD 3: AKTIVITAS TERBARU (approx 3.2 cols)          */}
         {/* ---------------------------------------------------- */}
-        <div className="flex flex-col justify-between rounded-3xl border border-white/10 bg-brand-panel/90 p-5 sm:p-6 shadow-2xl backdrop-blur-2xl transition-all hover:border-brand-gold/30 lg:col-span-3">
+        <div className="flex flex-col justify-between rounded-3xl border border-foreground/10 bg-card/90 p-5 sm:p-6 shadow-2xl backdrop-blur-2xl transition-all hover:border-gold/30 lg:col-span-3">
           <div>
             {/* Header */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="flex size-6 items-center justify-center rounded-lg bg-brand-gold/20 text-brand-gold">
+                <div className="flex size-6 items-center justify-center rounded-lg bg-gold/20 text-gold">
                   <Zap className="size-3.5" />
                 </div>
-                <h3 className="font-display text-base font-bold text-white tracking-wide">
+                <h3 className="font-display text-base font-bold text-foreground tracking-wide">
                   Aktivitas Terbaru
                 </h3>
               </div>
               <a
                 href="#paket"
-                className="text-xs font-semibold text-brand-gold hover:underline"
+                className="text-xs font-semibold text-gold hover:underline"
               >
                 Lihat Semua &rarr;
               </a>
@@ -436,11 +436,11 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
             <div className="mt-5 space-y-4">
               {/* Activity 1: Pendaftaran Baru */}
               <div className="flex items-center gap-3">
-                <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-brand-gold">
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-gold">
                   <Plane className="size-4" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-semibold text-white truncate">
+                  <div className="text-xs font-semibold text-foreground truncate">
                     Pendaftaran umroh baru
                   </div>
                   <div className="text-[11px] text-muted-foreground">
@@ -455,7 +455,7 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
                   <Wallet className="size-4" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-semibold text-white truncate">
+                  <div className="text-xs font-semibold text-foreground truncate">
                     Pembayaran berhasil
                   </div>
                   <div className="text-[11px] text-muted-foreground">
@@ -470,7 +470,7 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
                   <Calendar className="size-4" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-semibold text-white truncate">
+                  <div className="text-xs font-semibold text-foreground truncate">
                     Jadwal keberangkatan update
                   </div>
                   <div className="text-[11px] text-muted-foreground">
@@ -482,9 +482,9 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
           </div>
 
           {/* Bottom Trust Kicker */}
-          <div className="mt-6 pt-4 border-t border-white/10">
-            <div className="rounded-xl border border-white/5 bg-white/[0.02] p-2.5 text-center text-[11px] text-muted-foreground">
-              Terhubung sistem resmi <strong className="text-white">SISKOPATUH Kemenag RI</strong>
+          <div className="mt-6 pt-4 border-t border-foreground/10">
+            <div className="rounded-xl border border-foreground/5 bg-foreground/[0.02] p-2.5 text-center text-[11px] text-muted-foreground">
+              Terhubung sistem resmi <strong className="text-foreground">SISKOPATUH Kemenag RI</strong>
             </div>
           </div>
         </div>
@@ -493,27 +493,27 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
       {/* Modal: Detail Lokasi Makkah & Kantor Gresik */}
       {locationModalOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-xl animate-in fade-in">
-          <div className="relative w-full max-w-xl rounded-3xl border border-white/15 bg-brand-panel p-6 shadow-2xl">
-            <div className="flex items-center justify-between pb-4 border-b border-white/10">
+          <div className="relative w-full max-w-xl rounded-3xl border border-foreground/15 bg-card p-6 shadow-2xl">
+            <div className="flex items-center justify-between pb-4 border-b border-foreground/10">
               <div className="flex items-center gap-2">
-                <MapPin className="size-5 text-brand-gold" />
-                <h3 className="font-display text-lg font-bold text-white">
+                <MapPin className="size-5 text-gold" />
+                <h3 className="font-display text-lg font-bold text-foreground">
                   Informasi Lokasi &amp; Fasilitas
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setLocationModalOpen(false)}
-                className="flex size-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-muted-foreground hover:text-white"
+                className="flex size-8 items-center justify-center rounded-full border border-foreground/10 bg-foreground/5 text-muted-foreground hover:text-foreground"
               >
                 <X className="size-4" />
               </button>
             </div>
 
             <div className="mt-5 space-y-4 text-xs sm:text-sm text-muted-foreground">
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                <h4 className="font-bold text-white flex items-center gap-2">
-                  <Compass className="size-4 text-brand-gold" />
+              <div className="rounded-2xl border border-foreground/10 bg-foreground/5 p-4">
+                <h4 className="font-bold text-foreground flex items-center gap-2">
+                  <Compass className="size-4 text-gold" />
                   Makkah Al-Mukarramah
                 </h4>
                 <p className="mt-1 leading-relaxed">
@@ -521,9 +521,9 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                <h4 className="font-bold text-white flex items-center gap-2">
-                  <Building2 className="size-4 text-brand-gold" />
+              <div className="rounded-2xl border border-foreground/10 bg-foreground/5 p-4">
+                <h4 className="font-bold text-foreground flex items-center gap-2">
+                  <Building2 className="size-4 text-gold" />
                   Kantor Cabang Gresik
                 </h4>
                 <p className="mt-1 leading-relaxed">
@@ -531,18 +531,18 @@ export function DashboardBento({ packages }: DashboardBentoProps) {
                   <br />
                   {SITE.address}
                   <br />
-                  Hotline / WhatsApp: <span className="text-brand-gold font-semibold">{SITE.phoneDisplay}</span>
+                  Hotline / WhatsApp: <span className="text-gold font-semibold">{SITE.phoneDisplay}</span>
                   <br />
                   Izin Resmi PPIU No. {SITE.ppiu}
                 </p>
               </div>
             </div>
 
-            <div className="mt-6 flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+            <div className="mt-6 flex items-center justify-end gap-3 pt-4 border-t border-foreground/10">
               <button
                 type="button"
                 onClick={() => setLocationModalOpen(false)}
-                className="rounded-full border border-white/15 px-4 py-2 text-xs text-white hover:bg-white/10"
+                className="rounded-full border border-foreground/15 px-4 py-2 text-xs text-foreground hover:bg-foreground/10"
               >
                 Tutup
               </button>

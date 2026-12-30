@@ -57,14 +57,14 @@ function Home() {
   const { data } = useSuspenseQuery(homeQuery);
   const content = data.content;
   return (
-    <div className="dark sh-home min-h-screen bg-background text-foreground">
+    <div className="sh-home min-h-screen bg-background text-foreground">
       {content["announcement"] ? <div className="bg-gradient-gold px-4 py-2 text-center text-xs font-semibold text-gold-foreground sm:text-sm">{content["announcement"]}</div> : null}
       <Navbar />
       <main>
         <Hero title={content["hero_title"] ?? "Perjalanan Ibadah Umrah Mewah & Bermakna"} subtitle={content["hero_subtitle"] ?? `${SITE.company} ${SITE.branch} - No. Izin PPIU ${SITE.ppiu}`} />
-        <section className="border-y border-brand-gold-light/30 bg-gradient-to-r from-brand-ink via-brand-panel to-brand-ink px-5 py-7 sm:py-9">
+        <section className="border-y border-brand-gold-light/30 bg-gradient-to-r from-background via-card to-background px-5 py-7 sm:py-9">
           <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div><span className="text-xs font-bold uppercase tracking-[.18em] text-brand-gold">Layanan untuk Jamaah</span><h2 className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">Label Koper & Informasi Kamar</h2><p className="mt-1 max-w-2xl text-sm text-white/70">Cari label koper, nomor WhatsApp, serta informasi kamar Makkah dan Madinah jamaah.</p></div>
+            <div><span className="text-xs font-bold uppercase tracking-[.18em] text-gold">Layanan untuk Jamaah</span><h2 className="mt-2 font-display text-2xl font-semibold text-foreground sm:text-3xl">Label Koper & Informasi Kamar</h2><p className="mt-1 max-w-2xl text-sm text-foreground/70">Cari label koper, nomor WhatsApp, serta informasi kamar Makkah dan Madinah jamaah.</p></div>
             <Link to="/label-center" className="inline-flex shrink-0 items-center justify-center rounded-full bg-brand-gold px-6 py-3 text-sm font-bold text-gold-foreground transition hover:bg-brand-gold-light">Buka Label Center</Link>
           </div>
         </section>
@@ -77,7 +77,7 @@ function Home() {
         </div>
       </main>
       <Footer content={content} />
-      <a href={waLink("paket umrah")} target="_blank" rel="noreferrer" aria-label="Chat WhatsApp" className="fixed bottom-5 right-5 z-50 inline-flex size-14 items-center justify-center rounded-full border border-white/20 bg-[#1fbd70] text-white shadow-deep transition-transform hover:scale-105"><MessageCircle className="size-6" /></a>
+      <a href={waLink("paket umrah")} target="_blank" rel="noreferrer" aria-label="Chat WhatsApp" className="fixed bottom-5 right-5 z-50 inline-flex size-14 items-center justify-center rounded-full border border-foreground/20 bg-[#1fbd70] text-foreground shadow-deep transition-transform hover:scale-105"><MessageCircle className="size-6" /></a>
     </div>
   );
 }
