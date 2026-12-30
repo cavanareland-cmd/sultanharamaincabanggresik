@@ -14,11 +14,9 @@ export const Route = createFileRoute("/auth")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Login Admin | Sultan Haramain Gresik" },
-      { name: "description", content: "Masuk ke dashboard admin Sultan Haramain Gresik." },
+      { title: "Akun | Sultan Haramain Gresik" },
+      { name: "description", content: "Masuk atau daftar akun Sultan Haramain Gresik." },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Login Admin | Sultan Haramain Gresik" },
-      { property: "og:description", content: "Halaman masuk pengelola konten website." },
     ],
   }),
   component: AuthPage,
@@ -26,15 +24,32 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const continueToDashboard = async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+    const { data: roles, error } = await supabase
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", user.id);
+    if (error) {
+      toast.error("Akun berhasil masuk, tetapi level akses belum dapat dibaca.");
+      return;
+    }
+    const destination = roles?.some((item) => item.role === "admin") ? "/admin" : "/account";
+    navigate({ to: destination, replace: true });
+  };
+
   useEffect(() => {
     void supabase.auth.getSession().then(({ data }) => {
-      if (data.session) navigate({ to: "/admin", replace: true });
+      if (data.session) void continueToDashboard();
     });
-  }, [navigate]);
+  }, []);
 
   const signInWithGoogle = async () => {
     setLoading(true);
@@ -55,12 +70,13 @@ function AuthPage() {
     event.preventDefault();
     setLoading(true);
     const { error } = await supabase.auth.signInWithPassword({ email, password });
-    setLoading(false);
     if (error) {
+      setLoading(false);
       toast.error(error.message);
       return;
     }
-    navigate({ to: "/admin", replace: true });
+    await continueToDashboard();
+    setLoading(false);
   };
 
   const signUp = async (event: React.FormEvent) => {
@@ -69,7 +85,10 @@ function AuthPage() {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      options: { emailRedirectTo: window.location.origin },
+      options: {
+        emailRedirectTo: window.location.origin,
+        data: { full_name: fullName.trim(), phone: phone.trim() },
+      },
     });
     setLoading(false);
     if (error) {
@@ -77,77 +96,52 @@ function AuthPage() {
       return;
     }
     if (data.session) {
-      navigate({ to: "/admin", replace: true });
+      toast.success("Akun calon jamaah berhasil dibuat.");
+      navigate({ to: "/account", replace: true });
       return;
     }
-    toast.success("Akun dibuat. Cek email Anda untuk konfirmasi sebelum masuk.");
+    toast.success("Akun dibuat. Periksa email untuk konfirmasi sebelum masuk.");
   };
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
       <Card className="w-full max-w-md border-border/70 bg-gradient-surface shadow-deep">
         <CardHeader className="items-center text-center">
-          <img
-            src={logoAsset.url}
-            alt="Logo Sultan Haramain Gresik"
-            width={72}
-            height={72}
-            className="mx-auto h-16 w-16 object-contain"
-          />
-          <h1 className="mt-3 font-display text-2xl font-semibold text-gradient-gold">
-            Dashboard Admin
-          </h1>
-          <p className="text-sm text-muted-foreground">Sultan Haramain Gresik</p>
+          <img src={logoAsset.url} alt="Logo Sultan Haramain Gresik" width={72} height={72} className="mx-auto h-16 w-16 object-contain" />
+          <h1 className="mt-3 font-display text-2xl font-semibold text-gradient-gold">Akun Sultan Haramain</h1>
+          <p className="text-sm text-muted-foreground">Satu akun untuk layanan calon jamaah, jamaah, dan mitra.</p>
         </CardHeader>
         <CardContent>
-          <Button
-            type="button"
-            variant="outline"
-            className="mb-4 w-full"
-            onClick={signInWithGoogle}
-            disabled={loading}
-          >
+          <Button type="button" variant="outline" className="mb-4 w-full" onClick={signInWithGoogle} disabled={loading}>
             {loading ? "Menghubungkan..." : "Lanjutkan dengan Google"}
           </Button>
           <div className="mb-4 flex items-center gap-3 text-xs text-muted-foreground">
-            <span className="h-px flex-1 bg-border" />
-            <span>atau gunakan email</span>
-            <span className="h-px flex-1 bg-border" />
+            <span className="h-px flex-1 bg-border" /><span>atau gunakan email</span><span className="h-px flex-1 bg-border" />
           </div>
           <Tabs defaultValue="login">
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="login">Masuk</TabsTrigger>
               <TabsTrigger value="register">Daftar</TabsTrigger>
             </TabsList>
-
             <TabsContent value="login">
               <form onSubmit={signIn} className="mt-4 space-y-4">
-                <Fields
-                  email={email}
-                  password={password}
-                  onEmail={setEmail}
-                  onPassword={setPassword}
-                />
-                <Button type="submit" variant="gold" className="w-full" disabled={loading}>
-                  {loading ? "Memproses..." : "Masuk"}
-                </Button>
+                <Fields email={email} password={password} onEmail={setEmail} onPassword={setPassword} />
+                <Button type="submit" variant="gold" className="w-full" disabled={loading}>{loading ? "Memproses..." : "Masuk"}</Button>
               </form>
             </TabsContent>
-
             <TabsContent value="register">
               <form onSubmit={signUp} className="mt-4 space-y-4">
-                <Fields
-                  email={email}
-                  password={password}
-                  onEmail={setEmail}
-                  onPassword={setPassword}
-                />
-                <Button type="submit" variant="gold" className="w-full" disabled={loading}>
-                  {loading ? "Memproses..." : "Daftar"}
-                </Button>
-                <p className="text-xs text-muted-foreground">
-                  Akun pertama yang masuk otomatis menjadi admin website.
-                </p>
+                <div className="space-y-2">
+                  <Label htmlFor="full-name">Nama lengkap</Label>
+                  <Input id="full-name" required value={fullName} onChange={(event) => setFullName(event.target.value)} placeholder="Nama sesuai identitas" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="phone">Nomor WhatsApp (opsional)</Label>
+                  <Input id="phone" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="08xxxxxxxxxx" />
+                </div>
+                <Fields email={email} password={password} onEmail={setEmail} onPassword={setPassword} />
+                <Button type="submit" variant="gold" className="w-full" disabled={loading}>{loading ? "Memproses..." : "Buat akun"}</Button>
+                <p className="text-xs text-muted-foreground">Akun baru dimulai sebagai Calon Jamaah. Status Jamaah dan Mitra diberikan setelah verifikasi oleh admin.</p>
               </form>
             </TabsContent>
           </Tabs>
@@ -157,12 +151,7 @@ function AuthPage() {
   );
 }
 
-function Fields({
-  email,
-  password,
-  onEmail,
-  onPassword,
-}: {
+function Fields({ email, password, onEmail, onPassword }: {
   email: string;
   password: string;
   onEmail: (value: string) => void;
@@ -172,25 +161,11 @@ function Fields({
     <>
       <div className="space-y-2">
         <Label htmlFor="email">Email</Label>
-        <Input
-          id="email"
-          type="email"
-          required
-          value={email}
-          onChange={(event) => onEmail(event.target.value)}
-          placeholder="admin@sultanharamain.id"
-        />
+        <Input id="email" type="email" required value={email} onChange={(event) => onEmail(event.target.value)} placeholder="nama@email.com" />
       </div>
       <div className="space-y-2">
         <Label htmlFor="password">Password</Label>
-        <Input
-          id="password"
-          type="password"
-          required
-          minLength={6}
-          value={password}
-          onChange={(event) => onPassword(event.target.value)}
-        />
+        <Input id="password" type="password" required minLength={8} value={password} onChange={(event) => onPassword(event.target.value)} />
       </div>
     </>
   );
