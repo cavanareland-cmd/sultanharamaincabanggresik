@@ -27,6 +27,7 @@ export function PackagesList() {
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const [reload, setReload] = useState(0);
+  const [failedImages, setFailedImages] = useState<string[]>([]);
 
   useEffect(() => {
     let active = true;
@@ -77,12 +78,19 @@ export function PackagesList() {
   }
 
   return <View className="mt-group gap-group">{packages.map((pkg) => (
-    <View key={pkg.id} className="overflow-hidden rounded-card border border-border bg-card">
-      {pkg.image_url ? <Image source={{ uri: pkg.image_url }} resizeMode="cover" accessibilityLabel={pkg.title} style={{ width: "100%", height: 164 }} /> : null}
+    <View key={pkg.id} className="overflow-hidden rounded-card border bg-card" style={{ borderColor: "#c9a44c", backgroundColor: "#fffdf8" }}>
+      {pkg.image_url && !failedImages.includes(pkg.id) ? (
+        <Image source={{ uri: pkg.image_url }} resizeMode="cover" accessibilityLabel={pkg.title} onError={() => setFailedImages((items) => [...items, pkg.id])} style={{ width: "100%", height: 164, backgroundColor: "#063d30" }} />
+      ) : (
+        <View style={{ height: 126, backgroundColor: "#063d30", alignItems: "center", justifyContent: "center", borderBottomWidth: 3, borderBottomColor: "#c9a44c" }}>
+          <Text style={{ color: "#c9a44c", fontSize: 11, fontWeight: "800", letterSpacing: 2 }}>SULTAN BAROKAH HARAMAIN</Text>
+          <Text style={{ color: "#ffffff", fontSize: 20, fontWeight: "800", marginTop: 8 }}>PAKET UMRAH</Text>
+        </View>
+      )}
       <View className="p-inset">
-        {pkg.badges.length ? <Text className="text-xs font-semibold" style={{ color: colors.primary }}>{pkg.badges.join(" · ")}</Text> : null}
+        {pkg.badges.length ? <Text className="text-xs font-semibold" style={{ color: "#9b762d" }}>{pkg.badges.join(" · ")}</Text> : null}
         <Text className="mt-stack text-lg font-semibold leading-6">{pkg.title}</Text>
-        <Text className="mt-stack text-base font-bold" style={{ color: colors.primary }}>{pkg.price_label || "Hubungi kami"}</Text>
+        <Text className="mt-stack text-base font-bold" style={{ color: "#07543f" }}>{pkg.price_label || "Hubungi kami"}</Text>
         {pkg.duration_days ? <Text className="mt-stack text-sm text-muted-foreground">{pkg.duration_days} hari perjalanan</Text> : null}
         {pkg.departure_date_label ? <Text className="mt-stack text-sm text-muted-foreground">Keberangkatan: {pkg.departure_date_label}</Text> : null}
         {pkg.departure_city ? <Text className="mt-stack text-sm text-muted-foreground">Dari: {pkg.departure_city}</Text> : null}
