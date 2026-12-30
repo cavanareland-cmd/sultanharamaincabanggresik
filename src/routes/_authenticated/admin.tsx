@@ -247,6 +247,9 @@ function AdminPage() {
               <Link to="/label-center">Label & Identitas</Link>
             </Button>
             <Button asChild variant="outlineGold" size="sm">
+              <Link to="/user-management">Pengelolaan Akun</Link>
+            </Button>
+            <Button asChild variant="outlineGold" size="sm">
               <Link to="/">Lihat Website</Link>
             </Button>
             <Button variant="secondary" size="sm" onClick={signOut}>
