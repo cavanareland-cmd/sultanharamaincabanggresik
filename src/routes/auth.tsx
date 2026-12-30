@@ -161,8 +161,8 @@ function Fields({ label, email, password, onEmail, onPassword }: {
   return (
     <>
       <div className="space-y-2">
-        <Label htmlFor="email">Email atau username Mitra</Label>
-        <Input id="email" type="email" required value={email} onChange={(event) => onEmail(event.target.value)} placeholder="nama@email.com atau username" />
+        <Label htmlFor="email">{label}</Label>
+        <Input id="email" type="text" required value={email} onChange={(event) => onEmail(event.target.value)} placeholder={label === "Email" ? "nama@email.com" : "nama@email.com atau username"} />
       </div>
       <div className="space-y-2">
         <Label htmlFor="password">Password</Label>
