@@ -30,6 +30,7 @@ const roleLabel: Record<string, string> = {
 
 function UserManagementPage() {
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  const [adminId, setAdminId] = useState("");
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [roles, setRoles] = useState<Record<string, string[]>>({});
   const [jamaah, setJamaah] = useState<Jamaah[]>([]);
@@ -45,6 +46,7 @@ function UserManagementPage() {
     if (!authData.user) { setIsAdmin(false); setLoading(false); return; }
     const { data: adminRole, error: roleError } = await db.from("user_roles").select("role").eq("user_id", authData.user.id).eq("role", "admin").maybeSingle();
     if (roleError || !adminRole) { setIsAdmin(false); setLoading(false); return; }
+    setAdminId(authData.user.id);
     setIsAdmin(true);
     const [profileResult, roleResult, jamaahResult, applicationResult] = await Promise.all([
       db.from("profiles").select("user_id,full_name,phone,created_at").order("created_at", { ascending: false }),
@@ -73,7 +75,7 @@ function UserManagementPage() {
     if (!userId) { toast.error("Pilih akun yang akan ditautkan terlebih dahulu."); return; }
     if (record.user_id) { toast.error("Data jamaah ini sudah tertaut ke akun."); return; }
     setBusy(record.id);
-    const { error: linkError } = await db.from("jamaah").update({ user_id: userId, account_linked_at: new Date().toISOString() }).eq("id", record.id).is("user_id", null);
+    const { error: linkError } = await db.from("jamaah").update({ user_id: userId, account_linked_at: new Date().toISOString(), account_linked_by: adminId }).eq("id", record.id).is("user_id", null);
     if (linkError) { toast.error("Gagal menautkan jamaah: " + linkError.message); setBusy(""); return; }
     const { error: roleError } = await db.from("user_roles").upsert({ user_id: userId, role: "jamaah" }, { onConflict: "user_id,role", ignoreDuplicates: true });
     if (roleError) {
