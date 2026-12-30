@@ -302,7 +302,7 @@ export default function AuthScreen() {
             <Text className="text-sm font-semibold tracking-widest text-primary">SULTAN HARAMAIN</Text>
             <Text variant="title" className="mt-2 text-3xl">Akun Anda</Text>
             <Text className="mt-2 text-muted-foreground">
-              Satu akun untuk layanan Calon Jamaah, Jamaah, dan Mitra.
+              Buat akun untuk memulai perjalanan Anda bersama Sultan Haramain.
             </Text>
           </View>
 
@@ -372,7 +372,7 @@ export default function AuthScreen() {
                   </View>
                 )}
                 <Text className="mt-3 text-sm text-muted-foreground">
-                  Level Jamaah diberikan setelah data keberangkatan diverifikasi. Akses Mitra aktif setelah permohonan disetujui Admin.
+                  Level akun hanya dapat ditingkatkan oleh Admin setelah data dan persyaratan diverifikasi.
                 </Text>
               </View>
               <Pressable
@@ -464,7 +464,7 @@ export default function AuthScreen() {
                 </Pressable>
               ) : (
                 <Text className="text-center text-xs text-muted-foreground">
-                  Dengan mendaftar, Anda membuat akun User. Akun baru dimulai sebagai Calon Jamaah. Akses Jamaah dan Mitra diberikan setelah verifikasi Admin.
+                  Dengan mendaftar, akun Anda otomatis dimulai sebagai Calon Jamaah. Perubahan level akses hanya dapat dilakukan oleh Admin.
                 </Text>
               )}
             </View>
