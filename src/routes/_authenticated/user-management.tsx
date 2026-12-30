@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, Check, Link2, RefreshCw, Search, ShieldCheck, UserRound, Users, X } from "lucide-react";
+import { ArrowLeft, Check, Link2, RefreshCw, Search, ShieldCheck, UserRound, Users, X, KeyRound, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -37,6 +37,11 @@ function UserManagementPage() {
   const [applications, setApplications] = useState<Application[]>([]);
   const [selectedUsers, setSelectedUsers] = useState<Record<string, string>>({});
   const [search, setSearch] = useState("");
+  const [mitraName, setMitraName] = useState("");
+  const [mitraUsername, setMitraUsername] = useState("");
+  const [mitraPhone, setMitraPhone] = useState("");
+  const [mitraPassword, setMitraPassword] = useState("");
+  const [createdCredentials, setCreatedCredentials] = useState<{username:string;password:string;name:string}|null>(null);
   const [busy, setBusy] = useState("");
   const [loading, setLoading] = useState(true);
 
@@ -88,6 +93,22 @@ function UserManagementPage() {
     setBusy("");
   };
 
+  const createMitra = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setCreatedCredentials(null);
+    const username = mitraUsername.trim().toLowerCase();
+    if (!/^[a-z0-9][a-z0-9._-]{2,29}$/.test(username)) { toast.error("Username 3–30 karakter: huruf kecil, angka, titik, garis bawah, atau tanda hubung."); return; }
+    if (mitraPassword.length < 10) { toast.error("Password awal minimal 10 karakter."); return; }
+    setBusy("create-mitra");
+    const { data, error } = await supabase.functions.invoke("admin-create-mitra", { body: { fullName: mitraName.trim(), username, phone: mitraPhone.trim(), password: mitraPassword } });
+    setBusy("");
+    if (error || data?.error) { toast.error(data?.error || error?.message || "Akun Mitra gagal dibuat."); return; }
+    setCreatedCredentials({ username, password: mitraPassword, name: mitraName.trim() });
+    setMitraName(""); setMitraUsername(""); setMitraPhone(""); setMitraPassword("");
+    toast.success("Akun Mitra berhasil dibuat dan siap digunakan.");
+    await load();
+  };
+
   const reviewApplication = async (application: Application, decision: "approved" | "rejected") => {
     setBusy(application.id);
     if (decision === "approved") {
@@ -122,7 +143,7 @@ function UserManagementPage() {
             <Card><CardContent className="flex items-center gap-3 p-4"><ShieldCheck className="size-8 text-gold"/><div><p className="text-2xl font-semibold">{pending.length}</p><p className="text-xs text-muted-foreground">Permohonan mitra menunggu</p></div></CardContent></Card>
           </div>
           <Tabs defaultValue="accounts">
-            <TabsList className="flex h-auto flex-wrap"><TabsTrigger value="accounts">Akun pengguna</TabsTrigger><TabsTrigger value="jamaah">Tautkan jamaah</TabsTrigger><TabsTrigger value="partners">Permohonan mitra</TabsTrigger></TabsList>
+            <TabsList className="flex h-auto flex-wrap"><TabsTrigger value="accounts">Akun pengguna</TabsTrigger><TabsTrigger value="jamaah">Tautkan jamaah</TabsTrigger><TabsTrigger value="create-mitra">Buat akun Mitra</TabsTrigger></TabsList>
             <TabsContent value="accounts" className="mt-5 space-y-4">
               <div className="relative max-w-md"><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"/><Input className="pl-9" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Cari nama, WhatsApp, atau ID akun"/></div>
               {loading ? <p className="text-sm text-muted-foreground">Memuat akun...</p> : filteredProfiles.map(profile=><Card key={profile.user_id}><CardContent className="flex flex-wrap items-center justify-between gap-3 p-4"><div className="flex min-w-0 items-center gap-3"><div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gold/10 text-gold"><UserRound className="size-5"/></div><div className="min-w-0"><p className="font-semibold">{profile.full_name || "Nama belum diisi"}</p><p className="text-xs text-muted-foreground">{profile.phone || "WhatsApp belum diisi"}</p><p className="max-w-[65vw] truncate text-[10px] text-muted-foreground">{profile.user_id}</p></div></div><div className="flex flex-wrap gap-1">{(roles[profile.user_id] ?? ["calon_jamaah"]).map(role=><Badge key={role} variant={role==="admin"?"gold":"secondary"}>{roleLabel[role] ?? role}</Badge>)}</div></CardContent></Card>)}
@@ -131,8 +152,20 @@ function UserManagementPage() {
               <p className="text-sm text-muted-foreground">Pilih akun yang benar-benar milik jamaah tersebut. Setiap data jamaah hanya dapat ditautkan ke satu akun.</p>
               {jamaah.map(record=><Card key={record.id}><CardContent className="flex flex-col gap-3 p-4 lg:flex-row lg:items-center"><div className="min-w-0 flex-1"><p className="font-semibold">{record.full_name}</p><p className="text-xs text-muted-foreground">{record.label_number || "Tanpa nomor label"} · {record.whatsapp_number || "Tanpa WhatsApp"}{record.departure_date ? " · " + record.departure_date : ""}</p></div>{record.user_id ? <Badge variant="gold">Sudah tertaut</Badge> : <div className="flex flex-wrap items-end gap-2"><div className="min-w-56 flex-1"><Label htmlFor={"account-"+record.id}>Akun pemilik</Label><select id={"account-"+record.id} className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm" value={selectedUsers[record.id] ?? ""} onChange={e=>setSelectedUsers(v=>({...v,[record.id]:e.target.value}))}><option value="">Pilih akun...</option>{profiles.map(p=><option key={p.user_id} value={p.user_id}>{p.full_name || "Tanpa nama"} · {p.phone || p.user_id.slice(0,8)}</option>)}</select></div><Button size="sm" variant="gold" disabled={!selectedUsers[record.id] || busy===record.id} onClick={()=>void linkJamaah(record)}><Link2 className="mr-1 size-4"/>Tautkan</Button></div>}</CardContent></Card>)}
             </TabsContent>
-            <TabsContent value="partners" className="mt-5 space-y-3">
-              {applications.length===0 ? <Card><CardContent className="p-6 text-sm text-muted-foreground">Belum ada permohonan kemitraan.</CardContent></Card> : applications.map(application=><Card key={application.id}><CardContent className="space-y-3 p-4"><div className="flex flex-wrap items-center justify-between gap-2"><div><p className="font-semibold">{profiles.find(p=>p.user_id===application.user_id)?.full_name || "Pemohon mitra"}</p><p className="text-xs text-muted-foreground">Diajukan {new Date(application.submitted_at).toLocaleDateString("id-ID")} · Kode referal: {application.referred_by_code || "Tidak ada"}</p></div><Badge variant={application.status==="approved"?"gold":application.status==="pending"?"secondary":"destructive"}>{application.status==="pending"?"Menunggu":application.status==="approved"?"Disetujui":application.status==="rejected"?"Ditolak":application.status}</Badge></div>{application.motivation ? <p className="text-sm text-muted-foreground">{application.motivation}</p> : null}{application.status==="pending" ? <div className="flex flex-wrap gap-2"><Button size="sm" variant="gold" disabled={busy===application.id} onClick={()=>void reviewApplication(application,"approved")}><Check className="mr-1 size-4"/>Setujui</Button><Button size="sm" variant="outline" disabled={busy===application.id} onClick={()=>void reviewApplication(application,"rejected")}><X className="mr-1 size-4"/>Tolak</Button></div> : null}</CardContent></Card>)}
+            <TabsContent value="create-mitra" className="mt-5 space-y-4">
+              <Card>
+                <CardHeader><CardTitle className="flex items-center gap-2"><UserPlus className="size-5"/>Buat akun Mitra</CardTitle><CardDescription>Hanya Admin yang dapat membuat akun. Mitra tidak memiliki menu pendaftaran mandiri. Username dan password dapat langsung dipakai untuk login di website maupun aplikasi.</CardDescription></CardHeader>
+                <CardContent>
+                  <form onSubmit={createMitra} className="grid gap-4 sm:grid-cols-2">
+                    <div className="space-y-2"><Label htmlFor="mitra-name">Nama lengkap</Label><Input id="mitra-name" required value={mitraName} onChange={e=>setMitraName(e.target.value)} placeholder="Nama Mitra"/></div>
+                    <div className="space-y-2"><Label htmlFor="mitra-phone">Nomor WhatsApp</Label><Input id="mitra-phone" value={mitraPhone} onChange={e=>setMitraPhone(e.target.value)} placeholder="08xxxxxxxxxx"/></div>
+                    <div className="space-y-2"><Label htmlFor="mitra-username">Username</Label><Input id="mitra-username" required minLength={3} maxLength={30} value={mitraUsername} onChange={e=>setMitraUsername(e.target.value.toLowerCase())} autoCapitalize="none" placeholder="mitra_gresik01"/><p className="text-xs text-muted-foreground">3–30 karakter, huruf kecil, angka, titik, _ atau -.</p></div>
+                    <div className="space-y-2"><Label htmlFor="mitra-password">Password awal</Label><Input id="mitra-password" required type="password" minLength={10} value={mitraPassword} onChange={e=>setMitraPassword(e.target.value)} autoComplete="new-password" placeholder="Minimal 10 karakter"/></div>
+                    <div className="sm:col-span-2"><Button type="submit" variant="gold" disabled={busy==="create-mitra"}><KeyRound className="mr-2 size-4"/>{busy==="create-mitra"?"Membuat akun...":"Buat akun Mitra"}</Button></div>
+                  </form>
+                </CardContent>
+              </Card>
+              {createdCredentials ? <Card className="border-emerald-600/40"><CardHeader><CardTitle>Akun Mitra berhasil dibuat</CardTitle><CardDescription>Sampaikan kredensial ini kepada Mitra melalui jalur yang aman. Password hanya ditampilkan pada sesi ini.</CardDescription></CardHeader><CardContent className="space-y-2 text-sm"><p>Nama: <strong>{createdCredentials.name}</strong></p><p>Username: <strong>{createdCredentials.username}</strong></p><p>Password awal: <strong>{createdCredentials.password}</strong></p><p className="text-xs text-muted-foreground">Mitra dapat langsung login menggunakan username dan password di web maupun aplikasi.</p></CardContent></Card> : null}
             </TabsContent>
           </Tabs>
         </> : null}
