@@ -184,7 +184,7 @@ export default function AuthScreen() {
         const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
         if (exchangeError) throw exchangeError;
         setNotice("Berhasil masuk dengan Google.");
-      } else if (result.type === "error") {
+      } else if (result.type === "locked") {
         throw new Error("Google Sign-In gagal dibuka. Silakan coba lagi.");
       }
     } catch (error) {
@@ -466,7 +466,7 @@ export default function AuthScreen() {
                 </Pressable>
               ) : (
                 <Text className="text-center text-xs text-muted-foreground">
-                  Dengan mendaftar, akun Anda otomatis dimulai sebagai Calon Jamaah. Perubahan level akses hanya dapat dilakukan oleh Admin.
+                  Dengan mendaftar, Anda menyetujui Kebijakan Privasi kami dan akun Anda otomatis dimulai sebagai Calon Jamaah. Perubahan level akses hanya dapat dilakukan oleh Admin.
                 </Text>
               )}
             </View>
@@ -475,6 +475,15 @@ export default function AuthScreen() {
           <Text className="mt-6 text-center text-xs leading-5 text-muted-foreground">
             Data akun dan jamaah dilindungi autentikasi serta kebijakan akses database. Jangan membagikan password atau kode verifikasi kepada siapa pun.
           </Text>
+          <Pressable
+            accessibilityRole="link"
+            onPress={() => router.push("/privacy-policy")}
+            className="mt-2 min-h-[44px] items-center justify-center px-4 active:opacity-60"
+          >
+            <Text className="text-center text-sm font-semibold text-primary underline">
+              Kebijakan Privasi (Privacy Policy)
+            </Text>
+          </Pressable>
         </ScrollView>
       </KeyboardAvoidingView>
     </>
